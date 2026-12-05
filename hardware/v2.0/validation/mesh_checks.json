@@ -1,0 +1,534 @@
+[
+  {
+    "part": "01_vivo_V2458A",
+    "faces": 1244,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "02_display_bezel",
+    "faces": 828,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "03_display_HUD",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "04_camera_carrier",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "05_camera_ring",
+    "faces": 776,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "06_camera_cover",
+    "faces": 1952,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "07_camera_aperture_1",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "07_camera_aperture_2",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "07_camera_aperture_3",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "07_camera_aperture_4",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "08_phone_volume",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "08_phone_power",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "10_PETG_cage",
+    "faces": 2482,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "11_coldshoe_receiver",
+    "faces": 44,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "12_silicone_pad_1",
+    "faces": 12,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "12_silicone_pad_2",
+    "faces": 12,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "13_cage_clamp_116",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "13_cage_clamp_133",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "14_cage_bridge_screw",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "15_CPL52_PETG_seat",
+    "faces": 2220,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "16_CPL52_rotation_ring",
+    "faces": 4238,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "17_CPL52_optical_glass",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "20_sync_PETG_rear_shell",
+    "faces": 6894,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "21_sync_PETG_operator_panel",
+    "faces": 4452,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "22_brass_1-4_20_upper",
+    "faces": 776,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "22_brass_1-4_20_lower",
+    "faces": 776,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_shutter",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_mode",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_optical_trigger",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_power",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_status",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "23_panel_optional",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "24_safety_switch_frame",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "25_safety_switch_off",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "26_oled_bezel",
+    "faces": 828,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "27_oled_screen",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "28_oled_driver_PCB",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "28_oled_spacer_1",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "28_oled_spacer_2",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "29_ESP32_C3_SuperMini_PCB",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "30_ESP32_C3_SuperMini_chip",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "31_ESP32_C3_SuperMini_header",
+    "faces": 12,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "29_GY521_MPU6050_PCB",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "30_GY521_MPU6050_chip",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "31_GY521_MPU6050_header",
+    "faces": 12,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "32_TRS_jack",
+    "faces": 776,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "40_top_PETG_measurement_box",
+    "faces": 2444,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "41_top_PETG_access_lid",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": true
+  },
+  {
+    "part": "42_coldshoe_slide",
+    "faces": 28,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "43_TF_Luna_A05",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "44_TF_Luna_face",
+    "faces": 1196,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "43_TOF_window_1",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "43_TOF_window_2",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "45_optional_optical_blank_1",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "45_optional_optical_blank_2",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "50_PH6_supported_harness",
+    "faces": 10472,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "51_USB_C_short_cable",
+    "faces": 10472,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "52_USB_C_phone_90deg",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "53_USB_C_box_plug",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "54_PH6_top_plug",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "55_PH6_base_plug",
+    "faces": 412,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "60_tripod_ball",
+    "faces": 4822,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "61_tripod_platform",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "62_tripod_screw",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "63_tripod_stem",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "64_tripod_leg_hub",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "65_tripod_collar",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "66_tripod_leg_1_upper",
+    "faces": 432,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "67_tripod_leg_1_lower",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "68_tripod_leg_1_tip",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "66_tripod_leg_2_upper",
+    "faces": 432,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "67_tripod_leg_2_lower",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "68_tripod_leg_2_tip",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "66_tripod_leg_3_upper",
+    "faces": 432,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "67_tripod_leg_3_lower",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  },
+  {
+    "part": "68_tripod_leg_3_tip",
+    "faces": 384,
+    "watertight": true,
+    "winding_consistent": true,
+    "printable": false
+  }
+]

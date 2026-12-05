@@ -1,0 +1,21 @@
+{
+  "_comment": "V2.1 FDM PETG 参数化实测表（单位 mm）。打印整机兔笼前，请先打印 00_vivo_X200s_fit_check_gauge.stl 试套真机，并用游标卡尺复核下列字段后重跑 build_fdm_v2_1.py。",
+  "phone_length_mm": 160.01,
+  "phone_width_mm": 74.29,
+  "phone_thickness_mm": 7.99,
+  "phone_corner_radius_mm": 9.0,
+  "camera_center_x_mm": 32.8,
+  "camera_island_radius_mm": 27.25,
+  "camera_island_protrusion_mm": 3.30,
+  "cpl_outer_diameter_mm": 56.0,
+  "cpl_clear_diameter_mm": 49.0,
+  "fdm_clearance_mm": 0.35,
+  "pcb_width_mm": 102.0,
+  "pcb_height_mm": 34.0,
+  "pcb_thickness_mm": 1.60,
+  "m3_insert_pilot_dia_mm": 4.0,
+  "m3_insert_depth_mm": 5.5,
+  "m3_clearance_hole_dia_mm": 3.4,
+  "m2_insert_pilot_dia_mm": 3.0,
+  "quarter20_insert_pilot_dia_mm": 9.4
+}

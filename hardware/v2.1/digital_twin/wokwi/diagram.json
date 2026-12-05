@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "author": "WaterFlow V2.1 Digital Twin",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-c3-devkitm-1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": -110, "left": 180, "attrs": {} },
+    { "type": "board-ssd1306", "id": "oled1", "top": 60, "left": 180, "attrs": { "i2cAddress": "0x3c" } },
+    { "type": "wokwi-neopixel", "id": "rgb1", "top": -110, "left": 60, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn_shutter", "top": 130, "left": -120, "attrs": { "color": "blue", "label": "SHUTTER" } },
+    { "type": "wokwi-pushbutton", "id": "btn_mode", "top": 60, "left": -120, "attrs": { "color": "grey", "label": "MODE" } },
+    { "type": "wokwi-pushbutton", "id": "btn_laser", "top": -10, "left": -120, "attrs": { "color": "orange", "label": "AUX" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:3V3", "imu1:VCC", "red", [] ],
+    [ "esp:GND.1", "imu1:GND", "black", [] ],
+    [ "esp:6", "imu1:SDA", "green", [] ],
+    [ "esp:7", "imu1:SCL", "yellow", [] ],
+    [ "esp:5", "imu1:INT", "orange", [] ],
+    [ "esp:3V3", "oled1:VCC", "red", [] ],
+    [ "esp:GND.1", "oled1:GND", "black", [] ],
+    [ "esp:6", "oled1:SDA", "green", [] ],
+    [ "esp:7", "oled1:SCL", "yellow", [] ],
+    [ "esp:5V", "rgb1:VDD", "red", [] ],
+    [ "esp:GND.1", "rgb1:VSS", "black", [] ],
+    [ "esp:10", "rgb1:DIN", "cyan", [] ],
+    [ "esp:3", "btn_shutter:1.l", "blue", [] ],
+    [ "esp:GND.1", "btn_shutter:2.l", "black", [] ],
+    [ "esp:0", "btn_mode:1.l", "grey", [] ],
+    [ "esp:GND.1", "btn_mode:2.l", "black", [] ],
+    [ "esp:1", "btn_laser:1.l", "orange", [] ],
+    [ "esp:GND.1", "btn_laser:2.l", "black", [] ]
+  ],
+  "dependencies": {}
+}

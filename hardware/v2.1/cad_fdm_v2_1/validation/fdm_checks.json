@@ -1,0 +1,112 @@
+{
+  "params": {
+    "_comment": "V2.1 FDM PETG 参数化实测表（单位 mm）。打印整机兔笼前，请先打印 00_vivo_X200s_fit_check_gauge.stl 试套真机，并用游标卡尺复核下列字段后重跑 build_fdm_v2_1.py。",
+    "phone_length_mm": 160.01,
+    "phone_width_mm": 74.29,
+    "phone_thickness_mm": 7.99,
+    "phone_corner_radius_mm": 9.0,
+    "camera_center_x_mm": 32.8,
+    "camera_island_radius_mm": 27.25,
+    "camera_island_protrusion_mm": 3.3,
+    "cpl_outer_diameter_mm": 56.0,
+    "cpl_clear_diameter_mm": 49.0,
+    "fdm_clearance_mm": 0.35,
+    "pcb_width_mm": 102.0,
+    "pcb_height_mm": 34.0,
+    "pcb_thickness_mm": 1.6,
+    "m3_insert_pilot_dia_mm": 4.0,
+    "m3_insert_depth_mm": 5.5,
+    "m3_clearance_hole_dia_mm": 3.4,
+    "m2_insert_pilot_dia_mm": 3.0,
+    "quarter20_insert_pilot_dia_mm": 9.4
+  },
+  "parts": [
+    {
+      "name": "00_vivo_X200s_fit_check_gauge",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        168.01,
+        82.29,
+        2.2
+      ],
+      "volume_cm3": 7.22
+    },
+    {
+      "name": "01_PETG_phone_cage",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        199.31,
+        92.29,
+        16.6
+      ],
+      "volume_cm3": 58.39
+    },
+    {
+      "name": "02_PETG_CPL52_seat",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        69.9,
+        88.89,
+        3.74
+      ],
+      "volume_cm3": 3.03
+    },
+    {
+      "name": "03_PETG_sync_rear_shell",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        114.0,
+        43.5,
+        40.0
+      ],
+      "volume_cm3": 54.9
+    },
+    {
+      "name": "04_PETG_sync_operator_panel",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        114.0,
+        43.5,
+        9.5
+      ],
+      "volume_cm3": 28.99
+    },
+    {
+      "name": "05_PETG_top_tfluna_box",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        82.0,
+        28.0,
+        27.6
+      ],
+      "volume_cm3": 24.31
+    },
+    {
+      "name": "06_PETG_top_access_lid",
+      "valid_solid": true,
+      "watertight": true,
+      "winding_consistent": true,
+      "bounds_mm": [
+        82.0,
+        28.0,
+        5.2
+      ],
+      "volume_cm3": 7.95
+    }
+  ],
+  "interferences": [],
+  "all_watertight": true,
+  "passed": true
+}

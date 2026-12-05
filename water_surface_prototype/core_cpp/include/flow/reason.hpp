@@ -1,0 +1,32 @@
+#pragma once
+
+#include <cstdint>
+
+namespace flow {
+
+enum class Reason : std::uint16_t {
+    OK = 0,
+    CAL_DEGENERATE = 100,
+    CAL_OUTSIDE_DOMAIN = 101,
+    CAL_UNVERIFIED = 102,
+    CAL_CONFIGURATION_CHANGED = 103,
+    TIME_NON_MONOTONIC = 200,
+    TIME_TOO_SHORT = 201,
+    TIME_GAP = 202,
+    TIME_DOMAIN_MISMATCH = 203,
+    STATIC_REFERENCE_UNRELIABLE = 204,
+    CAMERA_MOVED = 205,
+    OUTSIDE_ROI = 300,
+    LOW_TEXTURE = 301,
+    POOR_MATCH = 302,
+    AMBIGUOUS_PEAK = 303,
+    SEARCH_LIMIT = 304,
+    FB_FAIL = 305,
+    PROJECTION_INVALID = 306,
+    TEMPORAL_DISAGREEMENT = 307,
+    SINGLE_PAIR_LOW_CONFIDENCE = 308,
+    NMT_OUTLIER = 309,
+    INSUFFICIENT_COVERAGE = 400,
+};
+
+}  // namespace flow

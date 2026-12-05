@@ -1,0 +1,21 @@
+{
+  "tag": "A2_debed",
+  "summary": {
+    "verdict": "定量有效",
+    "verdictType": "metric",
+    "speed": "0.34 m/s",
+    "sub": "22 帧稳态聚合 · 浅水去底 · 近零速 0 · 非零速 8 · 撤数／拒测 0 · 单帧平均 81% / 稳态聚合 100%",
+    "direction": "→ 0°",
+    "coverage": "81%",
+    "rms": "0.00 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 8/8 · 稳像通过 100%",
+    "timing": "标定 1.16 s · 点击到首样本 2.15 s点击到出凭证 6.02 s · 有效采样率 5.50 Hz单批处理 中位 177 ms / P95 212 ms",
+    "regimeLabel": "平顺主流 · 缓流 · Fr 0.22",
+    "regimeDetail": "主流 100% · 回流 0% · 漩涡 0% · 死水 0% · TI 13.7% · Rdir 1.00",
+    "hash": "eaa5d6eea3957638560733ebc5de58dfa462edbbd9f3219e4fc49379c7ab923b",
+    "rejections": "NMT 邻域离群 ×22低相关/反光 ×10正反不一致 ×2",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.17
+  }
+}

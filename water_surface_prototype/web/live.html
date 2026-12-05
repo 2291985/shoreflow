@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>水流 · 实时观测 v0.9</title><link rel="stylesheet" href="/live.css"></head>
+<body>
+<main class="hud-shell">
+  <section class="screen">
+    <video id="video" muted playsinline></video>
+    <canvas id="overlay"></canvas>
+
+    <!-- 相机取景框四角标尺（纯粹视觉参考，不阻挡点击） -->
+    <div class="vf-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+    <!-- 欢迎浮层（未加载视频/未开启相机时居中悬浮） -->
+    <div id="welcome" class="glass-card hero-card">
+      <div class="hero-kicker"><span class="kicker-dot"></span>FLOW·VIS PRO · v0.9</div>
+      <div class="hero-emblem" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <path d="M7 13V9a2 2 0 0 1 2-2h4M27 7h4a2 2 0 0 1 2 2v4M33 27v4a2 2 0 0 1-2 2h-4M13 33H9a2 2 0 0 1-2-2v-4"/>
+          <path d="M11 19c3-3 6-3 9 0s6 3 9 0" stroke="#5ce8c6"/>
+          <path d="M11 24c3-2.5 6-2.5 9 0s6 2.5 9 0" stroke="#8be9ff" stroke-opacity=".75"/>
+        </svg>
+      </div>
+      <strong>便携式水面测速</strong>
+      <p>手机横屏实景 HUD · 四点共面标定与岸基稳像</p>
+      <div class="welcome-actions">
+        <button id="start" class="primary-btn" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+          <span>开启相机</span>
+        </button>
+        <label class="file glass-btn">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          <span>打开视频</span>
+          <input id="file" type="file" accept="video/*">
+        </label>
+      </div>
+    </div>
+
+    <!-- 左上角常驻透明磨砂遥测堆叠区（主流速胶囊 + CPL 消光条） -->
+    <div class="top-left-stack">
+      <aside id="hudCard" class="hud-card glass-pill" data-state="idle" aria-label="实时流速读数">
+        <button id="hudToggle" class="hud-main" type="button" aria-expanded="false" title="点击展开或收起详细遥测">
+          <div class="hud-col hud-col-speed">
+            <span class="hud-sub"><i class="state-dot" aria-hidden="true"></i><span id="mode">等待尺度</span></span>
+            <strong id="speed">— <small>m/s</small></strong>
+          </div>
+          <div class="hud-sep" aria-hidden="true"></div>
+          <div class="hud-col">
+            <span class="hud-sub">流向</span>
+            <b id="direction">—</b>
+          </div>
+          <div class="hud-sep" aria-hidden="true"></div>
+          <div class="hud-col">
+            <span class="hud-sub">覆盖</span>
+            <b id="coverage">—</b>
+          </div>
+          <span id="regimeBadge" class="regime-badge" hidden></span>
+          <svg class="hud-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="hudDetails" class="hud-details" hidden>
+          <div class="hud-row"><label id="speedLabel">测区表面流速中位数</label><span id="source">等待取景</span></div>
+          <div class="hud-row"><label>坐标基准</label><span id="directionLabel">等待有效流向</span></div>
+          <div class="hud-row"><strong id="motionState">等待定位</strong><span id="motionDetail"></span></div>
+          <div class="hud-row"><label>前处理模式</label><span id="preprocessDetail">原始灰度基线</span></div>
+          <div id="regimeDetails" class="regime-details" hidden>
+            <div class="hud-row"><label>表面流态</label><span id="regimeFractions"></span></div>
+            <div class="hud-row"><label>波动与流向</label><span id="regimeIndices"></span></div>
+            <div id="regimeHydraulicRow" class="hud-row" hidden><label>表面 Fr 估计</label><span id="regimeHydraulic"></span></div>
+          </div>
+          <div id="scaleLegend" hidden><span>低</span><div class="gradient"></div><span>高</span><span id="scaleRange"></span></div>
+        </div>
+      </aside>
+      <div id="usbAccessoryPill" class="usb-accessory-pill glass-pill" hidden></div>
+
+      <!-- CPL 消光与过曝实时指示条（仅开启反光斑马纹开关时显示） -->
+      <div id="cplMeter" class="cpl-meter glass-pill" data-level="ok" hidden>
+        <span id="cplLabel">过曝</span>
+        <strong id="cplPercent">0.0%</strong>
+        <div class="cpl-track"><div id="cplFill" class="cpl-fill" style="width:0%"></div></div>
+        <small id="cplStatus">消光良好</small>
+      </div>
+    </div>
+
+    <!-- 顶部极薄三步引导胶囊 & 工况轻量建议 -->
+    <div class="top-right-stack">
+      <nav id="stepPill" class="step-pill glass-pill" aria-label="外业测流引导" hidden>
+        <button id="stepWater" class="step-chip" type="button" data-state="pending">① 水域</button>
+        <span class="step-arrow" aria-hidden="true">›</span>
+        <button id="stepCal" class="step-chip" type="button" data-state="pending">② 4点标定</button>
+        <span class="step-arrow" aria-hidden="true">›</span>
+        <button id="stepCapture" class="step-chip" type="button" data-state="pending">③ 采集</button>
+      </nav>
+      <div id="advisoryPill" class="advisory-pill glass-pill" hidden>
+        <span id="advisoryText">检测到强耀斑反光，建议旋调 CPL</span>
+        <button id="advisoryAction" type="button">开启辅助</button>
+        <button id="advisoryDismiss" class="icon-close" type="button" aria-label="忽略提示">
+          <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- 防触屏倒计时与稳态采集中状态胶囊 -->
+    <div id="captureStatusPill" class="capture-pill glass-pill" hidden>
+      <span class="capture-pulse" aria-hidden="true"></span>
+      <span id="captureStatusText">防触屏倒计时 2s · 请松手稳住机位</span>
+      <button id="cancelCapture" type="button">取消</button>
+    </div>
+
+    <!-- 触屏选点局部放大镜 -->
+    <canvas id="loupe" class="loupe" width="120" height="120" hidden></canvas>
+
+    <!-- 隐藏兼容节点（供自动化校验读取） -->
+    <div id="overlaySummary" class="overlay-summary sr-summary" hidden></div>
+    <div id="regimeLegend" class="regime-legend glass-pill" aria-label="表面流态图例" hidden>
+      <span data-kind="mainstream">主流</span><span data-kind="recirculation">回流</span>
+      <span data-kind="vortex">漩涡</span><span data-kind="stagnant">死水</span>
+    </div>
+
+    <!-- 右侧一体化磨砂玻璃悬浮坞 -->
+    <nav id="rail" class="hud-rail glass-pill" aria-label="相机控制坞">
+      <button id="captureBtn" class="rail-btn shutter-btn" type="button" disabled title="防触屏倒计时 2s + 稳态采集 4s 生成可审计凭证">
+        <span class="shutter-wrap" aria-hidden="true">
+          <svg class="shutter-svg" viewBox="0 0 36 36" width="28" height="28">
+            <circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="2.2"/>
+            <circle id="captureRing" cx="18" cy="18" r="15" fill="none" stroke="#6ef3cf" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/>
+          </svg>
+          <span class="shutter-core"></span>
+        </span>
+        <span id="captureLabel">采集</span>
+      </button>
+      <button id="settings" class="rail-btn" type="button" title="四点标定与尺度设置">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h3M17 4h3v3M20 17v3h-3M7 20H4v-3"/><polygon points="8 9 16 8 15 16 7 15" stroke-opacity=".85"/></svg>
+        <span>标定</span>
+      </button>
+      <button id="toggleTools" class="rail-btn" type="button" aria-expanded="false" title="水域与画面显示">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/><path d="M9 14a3 3 0 0 0 3 3" stroke-opacity=".7"/></svg>
+        <span>选区</span>
+      </button>
+      <button id="toggleData" class="rail-btn" type="button" aria-expanded="false" title="录制状态与导出">
+        <i class="record-dot" id="recordDot"></i>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+        <span>数据</span>
+      </button>
+      <button id="toggleMinimal" class="rail-btn" type="button" aria-pressed="false" title="纯净取景模式">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span>纯净</span>
+      </button>
+    </nav>
+    <button id="restoreHud" class="restore-pill glass-pill" type="button" hidden>
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      <span>展开控制</span>
+    </button>
+
+    <!-- 右侧磨砂悬窗 1：选区与显示 -->
+    <section id="drawerTools" class="drawer glass-card" aria-label="选区与显示" hidden>
+      <header class="drawer-head">
+        <div class="drawer-title"><span>选区与图层</span><small>REGION &amp; OVERLAY</small></div>
+        <button id="closeTools" class="icon-close" type="button" aria-label="收起">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="drawer-body">
+        <div class="drawer-grid">
+          <button id="autoWater" class="glass-btn" disabled>智能选水域</button>
+          <button id="water" class="glass-btn" disabled>手动圈选</button>
+          <button id="restart" class="glass-btn" disabled>重新分析</button>
+          <button id="change" class="glass-btn">切换视频源</button>
+        </div>
+        <div class="bank-setting">
+          <label class="switch-row"><span>手动岸点定位</span><input id="manualBank" class="ios-switch" type="checkbox" checked disabled></label>
+          <small id="bankInstruction">先圈选完整水域，再点选两岸稳定标志物</small>
+        </div>
+        <div class="switch-list">
+          <label class="switch-row"><span>显示测点数值</span><input id="showValues" class="ios-switch" type="checkbox" checked></label>
+          <label class="switch-row"><span>速度场色块叠加</span><input id="heatmap" class="ios-switch" type="checkbox"></label>
+          <label class="switch-row"><span>显示质量拒测点</span><input id="showRejected" class="ios-switch" type="checkbox" checked></label>
+          <label class="switch-row"><span>浅水去河床（背景相减）</span><input id="shallowDebed" class="ios-switch" type="checkbox"></label>
+          <label class="switch-row"><span>过曝斑马纹 &amp; CPL 条</span><input id="glareOverlay" class="ios-switch" type="checkbox"></label>
+          <label class="switch-row"><span>户外强光高对比模式</span><input id="outdoorMode" class="ios-switch" type="checkbox"></label>
+          <div hidden><input id="orthoEnsembleMode" type="checkbox" aria-label="正射系综增强"></div>
+          <label class="switch-row"><span>测速算法</span>
+            <select id="flowProfileSelect">
+              <option value="baseline">基线</option>
+              <option value="ncc_robust_v2">稳健 NCC</option>
+              <option value="ortho_ptv_piv_hybrid_v1">正射 KLT-PTV + PIV 融合（推荐）</option>
+              <option value="ortho_klt_ptv_v1">正射多帧 KLT-PTV</option>
+              <option value="ortho_ensemble_nmt_v1">正射系综 + NMT</option>
+            </select>
+          </label>
+          <label class="switch-row"><span>流态分区叠加</span><input id="regimeOverlay" class="ios-switch" type="checkbox"></label>
+          <label class="switch-row depth-row"><span>平均水深 h（m）</span><input id="waterDepthInput" type="number" min="0" step="any" inputmode="decimal" placeholder="选填"></label>
+          <details id="scaleCheckPanel" class="scale-check-panel">
+            <summary>独立尺长复核</summary>
+            <label>位置 <select id="scaleCheckPosition"><option value="near">近</option><option value="mid">中</option><option value="far">远</option></select></label>
+            <label>实长（m） <input id="scaleCheckLength" type="number" min="0" step="any" inputmode="decimal"></label>
+            <button id="scaleCheckBtn" type="button" class="glass-btn" disabled>选取两端</button>
+            <ul id="scaleCheckList"></ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 右侧磨砂悬窗 2：遥测数据与导出 -->
+    <section id="drawerData" class="drawer glass-card" aria-label="录制与导出" hidden>
+      <header class="drawer-head">
+        <div class="drawer-title"><span>数据与导出</span><small>SESSION TELEMETRY</small></div>
+        <button id="closeData" class="icon-close" type="button" aria-label="收起">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="drawer-body">
+        <div class="data-card">
+          <span class="data-badge" id="recordBadge">开始分析后自动记录数据集</span>
+          <strong id="recordState">等待开始分析</strong>
+          <small id="recordDetail">分析开始后自动记录逐帧数据</small>
+        </div>
+        <div class="data-card">
+          <span class="data-kicker">流水线性能</span>
+          <small id="analysisStatus">等待分析</small>
+        </div>
+        <div class="select-wrap">
+          <label>历史分析会话</label>
+          <select id="datasetHistory" aria-label="选择历史数据集"><option value="">本次分析数据</option></select>
+        </div>
+        <div class="exports">
+          <button id="record" class="primary-btn" disabled>导出 CSV</button>
+          <button id="downloadJson" class="glass-btn" disabled>导出 JSON</button>
+        </div>
+        <button id="nativeModeEntry" class="glass-btn" type="button" hidden>切换到原生采集</button>
+      </div>
+    </section>
+
+    <!-- 底部上下文悬浮条（平时 hidden，仅圈选/选岸/选4-GCP或报错时浮现） -->
+    <div id="contextBar" class="context-bar glass-pill" hidden>
+      <div id="hint" role="status">请保持机位稳定</div>
+      <button id="cancelScaleCheck" type="button" hidden>取消尺长复核</button>
+      <div id="assistControls" class="context-group" hidden>
+        <button id="addWater" aria-pressed="true">＋ 补水</button>
+        <button id="removeLand" aria-pressed="false">− 排岸</button>
+        <button id="resetAssist">重置</button>
+        <span id="assistInfo">正在生成候选水域</span>
+      </div>
+      <div id="drawActions" class="context-group">
+        <button id="finish" hidden>确认水域</button>
+        <button id="undo" hidden>撤销</button>
+        <button id="cancelMask" hidden>取消</button>
+      </div>
+      <div id="bankActions" class="context-group">
+        <button id="finishBank" hidden>确认岸点</button>
+        <button id="undoBank" hidden>撤销岸点</button>
+        <button id="cancelBank" hidden>重选水域</button>
+      </div>
+      <div id="gcpActions" class="context-group" hidden>
+        <button id="cancelGcp" type="button">取消四点标定</button>
+      </div>
+    </div>
+
+    <!-- 单点详情磨砂胶囊 -->
+    <div id="pointBar" class="point-pill glass-pill" hidden>
+      <span id="pointDetail">点击箭头或测点查看局部速度及方向。</span>
+      <button id="closePoint" class="icon-close" type="button" aria-label="关闭测点详情">
+        <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 磨砂玻璃标定设置弹窗 -->
+  <dialog id="panel"><form method="dialog">
+    <div class="dialog-head">
+      <div><h2>测量与标定设置</h2><small>COPLANAR GCP &amp; POSE GATE</small></div>
+      <a id="lab" href="/lab">旧版科研页 ↗</a>
+    </div>
+    <p>推荐使用<strong>四点共面 GCP</strong>（矩形实长或任意4点世界坐标）接入与桌面 C++ 核一致的平面单应性定量测速。</p>
+    <label>标定模式<select id="calMode"><option value="gcp4" selected>四点共面 GCP（推荐定量）</option><option value="pinhole">单点小孔相机参数（旧版兼容）</option></select></label>
+    <label>平均水深 h（m，选填）<input id="calWaterDepthInput" type="number" min="0" step="any" inputmode="decimal"></label>
+    <div id="gcpControls">
+      <label>四点位姿策略<select id="poseMode"><option value="compensated" selected>岸基稳像补偿（允许 ≤12 px 微抖）</option><option value="fixed">严格固定机位（≤0.75 px）</option></select></label>
+      <label>四点形态<select id="gcpShape"><option value="rect" selected>水面矩形（输入实测宽 × 长）</option><option value="custom">自定义 4 点世界坐标 (X, Y)</option></select></label>
+      <div id="gcpRectInputs" class="two-col">
+        <label>矩形宽度 W（m，P1→P2）<input id="gcpWidth" type="number" min="0.1" step="any" value="3.55"></label>
+        <label>矩形长度 L（m，P2→P3）<input id="gcpLength" type="number" min="0.1" step="any" value="3.31"></label>
+      </div>
+      <div id="gcpCustomInputs" hidden>
+        <label>4 点世界坐标 JSON（[[x0,y0],[x1,y1],[x2,y2],[x3,y3]] m）<input id="gcpWorldJson" type="text" value="[[0,0],[3.55,0],[3.55,3.31],[0,3.31]]"></label>
+      </div>
+      <div class="template-box">
+        <div class="template-actions">
+          <button id="exportGcpTemplate" type="button" class="glass-btn">保存站点模板</button>
+          <label class="file glass-btn">
+            <span>导入站点模板</span>
+            <input id="gcpTemplateFile" type="file" accept="application/json,.json">
+          </label>
+          <button id="applyTemplatePoints" type="button" class="primary-btn" hidden>套用模板像素点</button>
+        </div>
+        <small id="gcpTemplateStatus">可导出/复用同断面四点模板；导入后仍需人工核对水面共面</small>
+      </div>
+      <label class="check"><input id="gcpConfirmed" type="checkbox"><span>已核对 4 点与水面共面（Z=0）、逆/顺时针凸四边形且无变焦</span></label>
+      <button value="pickGcp" id="pickGcp" class="primary-btn">应用并在画面选取 4 个水面标定点</button>
+    </div>
+    <div id="pinholeControls" hidden>
+      <div class="two-col">
+        <label>镜头高度（m）<input id="height" type="number" min="0.01" step="any"></label>
+        <label>俯角（°，水平 0）<input id="pitch" type="number" min="1" max="90" step="any"></label>
+        <label>横滚角（°）<input id="roll" type="number" min="-180" max="180" step="any" value="0"></label>
+        <label>水平视场角（°）<input id="fov" type="number" min="1" max="170" step="any"></label>
+      </div>
+      <label class="check"><input id="confirmed" type="checkbox"><span>已核对水平水面、固定焦距、俯角、横滚角、中心主点、近似无畸变及固定机位</span></label>
+      <button value="reference" id="reference" class="primary-btn">应用并选择岸上静止参照</button>
+    </div>
+    <button value="close" class="glass-btn">关闭</button>
+  </form></dialog>
+
+  <!-- 可审计稳态测流凭证卡弹窗 -->
+  <dialog id="receiptModal" class="receipt-dialog">
+    <form method="dialog" class="receipt-form">
+      <div class="dialog-head">
+        <div>
+          <h2 tabindex="-1" autofocus>可审计测流凭证</h2>
+          <small>STEADY CAPTURE AUDIT RECEIPT</small>
+        </div>
+        <span id="receiptVerdict" class="verdict-badge" data-verdict="metric">定量有效</span>
+      </div>
+      <div class="receipt-layout">
+        <div class="receipt-left">
+          <div class="receipt-hero">
+            <div>
+              <span class="hud-sub" id="receiptSpeedLabel">稳态中位流速</span>
+              <strong id="receiptSpeed">— <small>m/s</small></strong>
+            </div>
+            <small id="receiptSub">—</small>
+          </div>
+          <div class="receipt-grid">
+            <div><label>主导流向</label><b id="receiptDirection">—</b></div>
+            <div><label>有效覆盖</label><b id="receiptCoverage">—</b></div>
+            <div><label>稳像 RMS</label><b id="receiptRms">—</b></div>
+            <div><label>过曝占比</label><b id="receiptGlare">—</b></div>
+          </div>
+          <div id="receiptMeta" class="receipt-meta">—</div>
+          <div id="receiptTiming" class="receipt-timing"></div>
+          <div id="receiptScaleChecks" class="receipt-meta"></div>
+          <div id="receiptDevice" class="receipt-meta"></div>
+          <div id="receiptRegime" class="receipt-regime" hidden>
+            <b id="receiptRegimeLabel"></b>
+            <span id="receiptRegimeDetail"></span>
+          </div>
+        </div>
+        <div class="receipt-right">
+          <div class="receipt-preview-wrap">
+            <img id="receiptPreview" alt="实景叠加凭证预览">
+          </div>
+          <div class="receipt-hash-box">
+            <label>防篡改 SHA-256 指纹</label>
+            <code id="receiptHash">—</code>
+          </div>
+          <div id="receiptRejections" class="receipt-rejections"></div>
+        </div>
+      </div>
+      <div class="receipt-actions">
+        <button id="nativeSelfTestBtn" type="button" class="glass-btn" hidden>原生自检</button>
+        <button id="openNativeModeBtn" type="button" class="glass-btn" hidden>原生采集</button>
+        <button id="exportReceiptJson" type="button" class="primary-btn">导出防篡改 JSON</button>
+        <button id="exportReceiptPng" type="button" class="glass-btn">导出实景叠加 PNG</button>
+        <button id="shareReceiptFile" type="button" class="glass-btn" hidden>分享已保存文件</button>
+        <button id="closeReceipt" value="close" class="glass-btn">关闭</button>
+      </div>
+      <output id="receiptExportStatus" class="receipt-meta" aria-live="polite"></output>
+    </form>
+  </dialog>
+</main><script src="/water_segment.js"></script><script src="/flow_math.js"></script><script src="/flow_regime.js"></script><script src="/flow_adaptive.js"></script><script src="/live.js"></script></body></html>

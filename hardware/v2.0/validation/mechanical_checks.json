@@ -1,0 +1,508 @@
+{
+  "concept": "V2.0 概念工程稿 · 公开规格建模 · 待卡尺实测后冻结加工",
+  "valid_part_count": 76,
+  "parts_total": 76,
+  "invalid_parts": [],
+  "bounding_boxes_mm": {
+    "01_vivo_V2458A": [
+      160.01,
+      74.29,
+      7.99
+    ],
+    "02_display_bezel": [
+      157.11,
+      71.39,
+      0.465
+    ],
+    "03_display_HUD": [
+      155.77,
+      70.05,
+      0.095
+    ],
+    "04_camera_carrier": [
+      54.5,
+      54.5,
+      2.85
+    ],
+    "05_camera_ring": [
+      54.5,
+      54.5,
+      0.53
+    ],
+    "06_camera_cover": [
+      52.74,
+      52.74,
+      0.45
+    ],
+    "07_camera_aperture_1": [
+      10.44,
+      10.44,
+      0.43
+    ],
+    "07_camera_aperture_2": [
+      10.44,
+      10.44,
+      0.43
+    ],
+    "07_camera_aperture_3": [
+      10.44,
+      10.44,
+      0.43
+    ],
+    "07_camera_aperture_4": [
+      8.08,
+      8.08,
+      0.42
+    ],
+    "08_phone_volume": [
+      19.0,
+      0.92,
+      2.95
+    ],
+    "08_phone_power": [
+      10.0,
+      0.92,
+      2.95
+    ],
+    "10_PETG_cage": [
+      199.31,
+      89.29,
+      16.6
+    ],
+    "11_coldshoe_receiver": [
+      28.0,
+      4.4,
+      18.0
+    ],
+    "12_silicone_pad_1": [
+      27.7,
+      1.61,
+      5.8
+    ],
+    "12_silicone_pad_2": [
+      27.7,
+      1.61,
+      5.8
+    ],
+    "13_cage_clamp_116": [
+      7.0,
+      7.0,
+      2.5
+    ],
+    "13_cage_clamp_133": [
+      7.0,
+      7.0,
+      2.5
+    ],
+    "14_cage_bridge_screw": [
+      5.9,
+      6.8,
+      5.9
+    ],
+    "15_CPL52_PETG_seat": [
+      69.9,
+      78.29,
+      3.96
+    ],
+    "16_CPL52_rotation_ring": [
+      56.0,
+      56.0,
+      2.4
+    ],
+    "17_CPL52_optical_glass": [
+      48.93,
+      48.93,
+      0.81
+    ],
+    "20_sync_PETG_rear_shell": [
+      114.0,
+      43.5,
+      36.0
+    ],
+    "21_sync_PETG_operator_panel": [
+      114.0,
+      43.5,
+      7.0
+    ],
+    "22_brass_1-4_20_upper": [
+      9.46,
+      6.5,
+      9.46
+    ],
+    "22_brass_1-4_20_lower": [
+      9.46,
+      6.5,
+      9.46
+    ],
+    "23_panel_shutter": [
+      10.72,
+      10.72,
+      6.2
+    ],
+    "23_panel_mode": [
+      7.6,
+      7.6,
+      6.2
+    ],
+    "23_panel_optical_trigger": [
+      8.9,
+      8.9,
+      6.2
+    ],
+    "23_panel_power": [
+      3.6,
+      3.6,
+      6.2
+    ],
+    "23_panel_status": [
+      3.6,
+      3.6,
+      6.2
+    ],
+    "23_panel_optional": [
+      3.6,
+      3.6,
+      6.2
+    ],
+    "24_safety_switch_frame": [
+      13.7,
+      7.7,
+      5.15
+    ],
+    "25_safety_switch_off": [
+      6.8,
+      5.4,
+      1.65
+    ],
+    "26_oled_bezel": [
+      23.68,
+      12.38,
+      2.93
+    ],
+    "27_oled_screen": [
+      21.74,
+      10.86,
+      0.6
+    ],
+    "28_oled_driver_PCB": [
+      27.0,
+      27.0,
+      1.6
+    ],
+    "28_oled_spacer_1": [
+      0.9,
+      0.9,
+      2.25
+    ],
+    "28_oled_spacer_2": [
+      0.9,
+      0.9,
+      2.25
+    ],
+    "29_ESP32_C3_SuperMini_PCB": [
+      22.5,
+      18.0,
+      1.6
+    ],
+    "30_ESP32_C3_SuperMini_chip": [
+      6.0,
+      5.5,
+      1.4
+    ],
+    "31_ESP32_C3_SuperMini_header": [
+      19.9,
+      1.6,
+      1.9
+    ],
+    "29_GY521_MPU6050_PCB": [
+      20.0,
+      16.0,
+      1.6
+    ],
+    "30_GY521_MPU6050_chip": [
+      6.0,
+      5.5,
+      1.4
+    ],
+    "31_GY521_MPU6050_header": [
+      17.4,
+      1.6,
+      1.9
+    ],
+    "32_TRS_jack": [
+      4.65,
+      6.36,
+      6.36
+    ],
+    "40_top_PETG_measurement_box": [
+      82.0,
+      28.0,
+      27.8
+    ],
+    "41_top_PETG_access_lid": [
+      82.0,
+      28.0,
+      3.2
+    ],
+    "42_coldshoe_slide": [
+      18.3,
+      4.76,
+      15.0
+    ],
+    "43_TF_Luna_A05": [
+      35.0,
+      12.5,
+      21.25
+    ],
+    "44_TF_Luna_face": [
+      35.2,
+      11.0,
+      0.95
+    ],
+    "43_TOF_window_1": [
+      7.14,
+      7.14,
+      0.92
+    ],
+    "43_TOF_window_2": [
+      7.14,
+      7.14,
+      0.92
+    ],
+    "45_optional_optical_blank_1": [
+      6.1,
+      6.1,
+      2.75
+    ],
+    "45_optional_optical_blank_2": [
+      6.1,
+      6.1,
+      2.75
+    ],
+    "50_PH6_supported_harness": [
+      54.0,
+      120.0,
+      4.0
+    ],
+    "51_USB_C_short_cable": [
+      58.55,
+      78.245,
+      5.1
+    ],
+    "52_USB_C_phone_90deg": [
+      3.8,
+      8.7,
+      3.45
+    ],
+    "53_USB_C_box_plug": [
+      5.8,
+      11.7,
+      7.25
+    ],
+    "54_PH6_top_plug": [
+      5.6,
+      12.3,
+      6.85
+    ],
+    "55_PH6_base_plug": [
+      6.7,
+      12.3,
+      6.85
+    ],
+    "60_tripod_ball": [
+      16.0,
+      16.0,
+      16.0
+    ],
+    "61_tripod_platform": [
+      26.0,
+      4.0,
+      26.0
+    ],
+    "62_tripod_screw": [
+      5.9,
+      4.8,
+      5.9
+    ],
+    "63_tripod_stem": [
+      7.0,
+      3.0,
+      7.0
+    ],
+    "64_tripod_leg_hub": [
+      27.0,
+      12.0,
+      27.0
+    ],
+    "65_tripod_collar": [
+      14.0,
+      2.0,
+      14.0
+    ],
+    "66_tripod_leg_1_upper": [
+      48.639694,
+      61.236663,
+      32.579428
+    ],
+    "67_tripod_leg_1_lower": [
+      25.048568,
+      31.020492,
+      17.365058
+    ],
+    "68_tripod_leg_1_tip": [
+      13.126641,
+      13.66314,
+      11.620481
+    ],
+    "66_tripod_leg_2_upper": [
+      48.639694,
+      61.236663,
+      32.579428
+    ],
+    "67_tripod_leg_2_lower": [
+      25.048568,
+      31.020492,
+      17.365058
+    ],
+    "68_tripod_leg_2_tip": [
+      13.126641,
+      13.66314,
+      11.620481
+    ],
+    "66_tripod_leg_3_upper": [
+      9.6,
+      61.236663,
+      54.298222
+    ],
+    "67_tripod_leg_3_lower": [
+      6.2,
+      31.020492,
+      27.719708
+    ],
+    "68_tripod_leg_3_tip": [
+      8.6,
+      13.66314,
+      13.47216
+    ]
+  },
+  "assembly_bounds_mm": [
+    223.85,
+    167.0,
+    45.3
+  ],
+  "mass_estimate": {
+    "modelled_mass_g": 226.26,
+    "vivo_black_public_g": 205.0,
+    "modelled_plus_phone_g": 431.26,
+    "component_mass_g": {
+      "05_camera_ring": 0.212128,
+      "08_phone_volume": 0.058811,
+      "08_phone_power": 0.030721,
+      "10_PETG_cage": 68.493614,
+      "11_coldshoe_receiver": 3.4506,
+      "12_silicone_pad_1": 0.284529,
+      "12_silicone_pad_2": 0.284529,
+      "13_cage_clamp_116": 0.25977,
+      "13_cage_clamp_133": 0.25977,
+      "14_cage_bridge_screw": 0.501957,
+      "15_CPL52_PETG_seat": 2.357174,
+      "16_CPL52_rotation_ring": 2.519448,
+      "17_CPL52_optical_glass": 3.731568,
+      "20_sync_PETG_rear_shell": 62.13506,
+      "21_sync_PETG_operator_panel": 28.359233,
+      "22_brass_1-4_20_upper": 2.204516,
+      "22_brass_1-4_20_lower": 2.204516,
+      "23_panel_shutter": 0.64353,
+      "23_panel_mode": 0.32345,
+      "23_panel_optical_trigger": 0.443567,
+      "23_panel_power": 0.075099,
+      "23_panel_status": 0.075099,
+      "23_panel_optional": 0.075099,
+      "24_safety_switch_frame": 0.581845,
+      "25_safety_switch_off": 0.067705,
+      "28_oled_spacer_1": 0.001575,
+      "28_oled_spacer_2": 0.001575,
+      "32_TRS_jack": 0.278067,
+      "40_top_PETG_measurement_box": 25.918236,
+      "41_top_PETG_access_lid": 9.272301,
+      "42_coldshoe_slide": 3.005059,
+      "45_optional_optical_blank_1": 0.216993,
+      "45_optional_optical_blank_2": 0.216993,
+      "50_PH6_supported_harness": 2.628084,
+      "51_USB_C_short_cable": 3.398943,
+      "52_USB_C_phone_90deg": 0.119928,
+      "53_USB_C_box_plug": 0.503876,
+      "54_PH6_top_plug": 0.486855,
+      "55_PH6_base_plug": 0.582487
+    },
+    "boundary": "PETG is treated as solid. PCB and unmodelled hardware mass are excluded."
+  },
+  "active_parts": 61,
+  "pair_checks": {
+    "total": 1830,
+    "candidate_pairs": 90,
+    "threshold_mm3": 1e-05,
+    "interferences": []
+  },
+  "load_bearing_wall_sections_mm": {
+    "front_retention_lip": 2.8,
+    "button_window_rear_remainder": 3.6,
+    "button_window_front_remainder": 4.6,
+    "usb_window_rear_remainder": 3.1,
+    "usb_window_front_remainder": 3.7,
+    "top_rail_at_silicone_recess": 5.75,
+    "ph_channel_lower_wall": 2.85,
+    "ph_channel_outer_wall": 2.85,
+    "usb_clip_lower_wall": 2.9
+  },
+  "minimum_wall_sections_mm": 2.8,
+  "optical_experiment_baseline_mm": 50.0,
+  "optical_clearance": {
+    "ring_to_camera_island_offset_mm": 0.0,
+    "nominal_gap_mm": 1.22,
+    "concept_pupil_radius_mm": 2.0,
+    "concept_pupil_setback_mm": 1.5,
+    "concept_ray_half_angle_deg": 60,
+    "furthest_lens_centre_offset_mm": 14.8,
+    "radial_margin_at_glass_mm": 1.273733,
+    "radial_margin_at_front_bore_mm": 1.1319,
+    "limitation": "Optical-axis identity, back-focus, true field angles and white-wall vignetting require the actual phone and CPL."
+  },
+  "cables": {
+    "PH_centreline_mm": 190.1238898038469,
+    "USB_centreline_mm": 151.2588898038469
+  },
+  "step_roundtrip": {
+    "normal": {
+      "solid_count": 61,
+      "expected_solid_count": 61,
+      "all_solids_valid": true,
+      "bounds_mm": [
+        223.85,
+        167.0,
+        45.3
+      ]
+    },
+    "exploded": {
+      "solid_count": 55,
+      "expected_solid_count": 55,
+      "all_solids_valid": true,
+      "bounds_mm": [
+        199.31,
+        233.0,
+        120.91
+      ]
+    },
+    "multibody": {
+      "solid_count": 61,
+      "expected_solid_count": 61,
+      "all_solids_valid": true,
+      "bounds_mm": [
+        223.85,
+        167.0,
+        45.3
+      ]
+    }
+  },
+  "passed": true
+}

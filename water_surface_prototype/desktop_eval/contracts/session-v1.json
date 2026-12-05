@@ -1,0 +1,476 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "segment_id",
+    "timing",
+    "geometry",
+    "frames",
+    "calibration",
+    "roi",
+    "algorithm"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "timing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "domain_id",
+        "unit"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "camera_sensor",
+            "media_presentation",
+            "imported",
+            "synthetic"
+          ]
+        },
+        "domain_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "const": "ns"
+        }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "timestamp_ns",
+          "y8"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "timestamp_ns": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9223372036854775807
+          },
+          "y8": {
+            "$ref": "#/$defs/file"
+          },
+          "anchor_to_frame": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 4,
+            "maxItems": 4,
+            "description": "Optional orthorectification similarity transform [a, b, tx, ty], from calibration anchor pixels to frame pixels."
+          }
+        }
+      },
+      "minItems": 2
+    },
+    "calibration": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "model",
+            "control_points",
+            "image_transform",
+            "water_plane_confirmed",
+            "check_distances"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "const": "planar_control_points"
+            },
+            "control_points": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "image_px",
+                    "world_m"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "origin"
+                    },
+                    "image_px": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "world_m": {
+                      "$ref": "#/$defs/point"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "image_px",
+                    "world_m"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "x"
+                    },
+                    "image_px": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "world_m": {
+                      "$ref": "#/$defs/point"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "image_px",
+                    "world_m"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "xy"
+                    },
+                    "image_px": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "world_m": {
+                      "$ref": "#/$defs/point"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id",
+                    "image_px",
+                    "world_m"
+                  ],
+                  "properties": {
+                    "id": {
+                      "const": "y"
+                    },
+                    "image_px": {
+                      "$ref": "#/$defs/point"
+                    },
+                    "world_m": {
+                      "$ref": "#/$defs/point"
+                    }
+                  }
+                }
+              ],
+              "items": false,
+              "minItems": 4
+            },
+            "image_transform": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "lens_id",
+                "crop_xywh",
+                "rotation_deg",
+                "mirror_x",
+                "preprocess_version"
+              ],
+              "properties": {
+                "lens_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "crop_xywh": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 4
+                },
+                "rotation_deg": {
+                  "enum": [
+                    0,
+                    90,
+                    180,
+                    270
+                  ]
+                },
+                "mirror_x": {
+                  "type": "boolean"
+                },
+                "preprocess_version": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "water_plane_confirmed": {
+              "type": "boolean"
+            },
+            "check_distances": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "image_px",
+                  "distance_m"
+                ],
+                "properties": {
+                  "image_px": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "$ref": "#/$defs/point"
+                      },
+                      {
+                        "$ref": "#/$defs/point"
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2
+                  },
+                  "distance_m": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "roi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "water_mask_y8",
+        "static_mask_y8"
+      ],
+      "properties": {
+        "water_mask_y8": {
+          "$ref": "#/$defs/file"
+        },
+        "static_mask_y8": {
+          "$ref": "#/$defs/file"
+        }
+      }
+    },
+    "algorithm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "version",
+        "config_sha256",
+        "grid_step_px",
+        "window_px",
+        "search_radius_px",
+        "min_dt_ns",
+        "max_dt_ns",
+        "min_texture_std",
+        "min_ncc",
+        "min_peak_gap",
+        "max_fb_error_px",
+        "max_static_motion_px",
+        "min_coverage"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "grid_step_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "window_px": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "search_radius_px": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "min_dt_ns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_dt_ns": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "min_texture_std": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_ncc": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "min_peak_gap": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_fb_error_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_static_motion_px": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [],
+      "properties": {
+        "original_media": {
+          "$ref": "#/$defs/file"
+        },
+        "sensor_log": {
+          "$ref": "#/$defs/file"
+        },
+        "build_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "water_depth_m": {
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "Optional mean depth in metres supplied by the caller."
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water flow session v1",
+  "description": "Per-segment frame manifest. The files are tightly packed row-major Y8 and mask files are 0 or 1 per pixel. Control point IDs follow the physical X/Y axes, independent of preview rotation. Blob lengths, hashes and cross-field invariants are checked against the actual files by the reader.",
+  "$defs": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "tag": "C2_still_flashlight_1",
+  "summary": {
+    "verdict": "测得近零速",
+    "verdictType": "metric",
+    "speed": "0.02 m/s",
+    "sub": "23 帧稳态聚合 · 原始灰度 · 近零速 4 · 非零速 1 · 撤数／拒测 3 · 单帧平均 45% / 稳态聚合 63%",
+    "direction": "↘ 329°",
+    "coverage": "45%",
+    "rms": "0.00 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 5/8 · 稳像通过 100%",
+    "timing": "标定 1.07 s · 点击到首样本 2.06 s点击到出凭证 6.02 s · 有效采样率 5.75 Hz单批处理 中位 167 ms / P95 183 ms",
+    "regimeLabel": "缓滞静水 · 缓流 · Fr 0.01",
+    "regimeDetail": "主流 0% · 回流 0% · 漩涡 0% · 死水 100% · TI 8.6% · Rdir 0.60",
+    "hash": "995590e6f131c68b949c8a2be312b97ad87be7f5873299dee85f467c7923967b",
+    "rejections": "弱纹理 ×64多峰歧义 ×14正反不一致 ×7低相关/反光 ×6超搜索窗 ×3",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.18
+  }
+}

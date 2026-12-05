@@ -1,0 +1,66 @@
+metadata:
+  title: E-05 模块间线束图
+  subtitle: V2.0 概念工程稿 · 公开规格建模 · 待卡尺实测后冻结加工
+  notes: "针号按插合面和厂商 Pin 1 标记辨认。PH 5 预留，端到端 1:1。"
+
+connectors:
+  J5_BASE:
+    type: "\u2002Sync box J5 · JST PH2.0-6P\u2002"
+    subtype: "\u2002Pin 1 check\u2002"
+    pins: [1, 2, 3, 4, 5, 6]
+    pinlabels: [5V_TOP, GND, TF_TX, TF_RX, "LASER_K_SW (reserved)", GND_RET]
+  J6_HEAD:
+    type: "\u2002Top box J6 · JST PH2.0-6P\u2002"
+    subtype: "\u2002Internal GH1.25 lead\u2002"
+    pins: [1, 2, 3, 4, 5, 6]
+    pinlabels: [5V_TOP, GND, TF_TX, TF_RX, "LASER_K_SW (reserved)", GND_RET]
+  PHONE:
+    type: "\u2002vivo V2458A · USB-C Host\u2002"
+    subtype: "\u2002Right-side 90°\u2002"
+    pins: [VBUS, DP, DN, CC, GND]
+  J1_SYNC:
+    type: "\u2002Sync box J1 · USB-C Device\u2002"
+    subtype: "\u2002CC1/2: Rd\u2002"
+    pins: [VBUS, DP, DN, CC, GND]
+  J3_REMOTE:
+    type: "\u2002Sync box J3 · 3.5 mm TRS\u2002"
+    subtype: "\u2002T/R tied at J3\u2002"
+    pins: [T, R, S]
+    pinlabels: [Tip, Ring, Sleeve]
+  HANDSWITCH:
+    type: "\u2002Dry-contact remote\u2002"
+    subtype: "\u2002Tip–Sleeve N.O.; Ring NC\u2002"
+    pins: [T, R, S]
+
+cables:
+  W1:
+    category: bundle
+    type: "Keyed PH harness, straight through"
+    length: 0.22 m
+    gauge: 26 AWG
+    colors: [RD, BK, YE, GN, BU, GY]
+    wirelabels: ["Supply", "Ground", "Top TX", "Top RX", "Reserved", "Return"]
+  W2:
+    type: "\u200290° USB-C 2.0 · 150–200 mm\u2002"
+    length: 0.18 m
+    wirecount: 5
+    wirelabels: ["VBUS", "D+", "D−", "Active CC", "GND"]
+    shield: false
+  W3:
+    type: "3.5 mm TRS shutter lead"
+    wirecount: 3
+    wirelabels: ["Tip", "Ring", "Sleeve"]
+
+connections:
+  -
+    - J5_BASE: [1, 2, 3, 4, 5, 6]
+    - W1: [1, 2, 3, 4, 5, 6]
+    - J6_HEAD: [1, 2, 3, 4, 5, 6]
+  -
+    - PHONE: [VBUS, DP, DN, CC, GND]
+    - W2: [1, 2, 3, 4, 5]
+    - J1_SYNC: [VBUS, DP, DN, CC, GND]
+  -
+    - J3_REMOTE: [T, R, S]
+    - W3: [1, 2, 3]
+    - HANDSWITCH: [T, R, S]

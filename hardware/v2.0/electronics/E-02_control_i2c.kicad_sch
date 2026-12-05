@@ -1,0 +1,2448 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid 4d706c14-3618-5d44-8880-5ddd7332d7f1)
+	(paper "A3")
+	(title_block
+		(title "E-02 主控与 I²C")
+		(date "2026-12-02")
+		(rev "V2.0")
+		(company "重庆交通大学 · 便携式水面测速与流态观测装置")
+		(comment 1 "V2.0 概念工程稿 · 公开规格建模 · 待卡尺实测后冻结加工")
+	)
+	(lib_symbols
+		(symbol "WaterFlow_Modules:C3_SuperMini"
+			(pin_names
+				(offset 0.8)
+			)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 16.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "C3_SuperMini"
+				(at 0 14.97 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "C3_SuperMini_0_1"
+				(rectangle
+					(start -24.13 13.97)
+					(end 24.13 -13.97)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "C3_SuperMini_1_1"
+				(pin passive line
+					(at -27.94 11.43 0)
+					(length 3.81)
+					(name "5V HEADER"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "5V"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -27.94 8.89 0)
+					(length 3.81)
+					(name "3V3 HEADER"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "3V3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -27.94 6.35 0)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "G"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -27.94 3.81 0)
+					(length 3.81)
+					(name "GPIO18 USB DN PAD"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "D-"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -27.94 1.27 0)
+					(length 3.81)
+					(name "GPIO19 USB DP PAD"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "D+"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -27.94 -1.27 0)
+					(length 3.81)
+					(name "GPIO4"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -27.94 -3.81 0)
+					(length 3.81)
+					(name "GPIO5"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -27.94 -6.35 0)
+					(length 3.81)
+					(name "GPIO20"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "20"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -27.94 -8.89 0)
+					(length 3.81)
+					(name "GPIO21"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "21"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at -27.94 -11.43 0)
+					(length 3.81)
+					(name "GPIO10"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 27.94 8.89 180)
+					(length 3.81)
+					(name "GPIO0"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "0"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 27.94 6.35 180)
+					(length 3.81)
+					(name "GPIO1"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 27.94 3.81 180)
+					(length 3.81)
+					(name "GPIO2 STRAP"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 27.94 1.27 180)
+					(length 3.81)
+					(name "GPIO3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 27.94 -1.27 180)
+					(length 3.81)
+					(name "GPIO6"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 27.94 -3.81 180)
+					(length 3.81)
+					(name "GPIO7"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 27.94 -6.35 180)
+					(length 3.81)
+					(name "GPIO8 STRAP"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 27.94 -8.89 180)
+					(length 3.81)
+					(name "GPIO9 STRAP"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Device:R"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.032 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "R"
+				(at 0 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at -1.778 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "R res resistor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "WaterFlow_Modules:GY521"
+			(pin_names
+				(offset 0.8)
+			)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 9.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GY521"
+				(at 0 7.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "GY521_0_1"
+				(rectangle
+					(start -12.7 6.35)
+					(end 12.7 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "GY521_1_1"
+				(pin power_in line
+					(at -16.51 3.81 0)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -16.51 1.27 0)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -16.51 -1.27 0)
+					(length 3.81)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -16.51 -3.81 0)
+					(length 3.81)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 16.51 3.81 180)
+					(length 3.81)
+					(name "XDA"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 1.27 180)
+					(length 3.81)
+					(name "XCL"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 16.51 -1.27 180)
+					(length 3.81)
+					(name "AD0"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin output line
+					(at 16.51 -3.81 180)
+					(length 3.81)
+					(name "INT"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "WaterFlow_Modules:OLED_096_I2C"
+			(pin_names
+				(offset 0.8)
+			)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 9.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "OLED_096_I2C"
+				(at 0 7.35 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "OLED_096_I2C_0_1"
+				(rectangle
+					(start -13.97 6.35)
+					(end 13.97 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "OLED_096_I2C_1_1"
+				(pin power_in line
+					(at -17.78 3.81 0)
+					(length 3.81)
+					(name "GND"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -17.78 1.27 0)
+					(length 3.81)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -17.78 -1.27 0)
+					(length 3.81)
+					(name "SCL"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -17.78 -3.81 0)
+					(length 3.81)
+					(name "SDA"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.0 1.0)
+							)
+						)
+					)
+				)
+			)
+		)
+		(symbol "Connector_Generic:Conn_01x04"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x04_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -6.35)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -4.953)
+					(end 0 -5.207)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -5.08 0)
+					(length 3.81)
+					(name "Pin_4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "E-02 主控与 I²C"
+		(at 21.59 16.51 0)
+		(effects
+			(font
+				(size 4 4)
+			)
+			(justify left)
+		)
+		(uuid 4be76858-c2ae-5ac4-ad34-f1c80a3a8ae0)
+	)
+	(text "V2.0 概念工程稿 · 公开规格建模 · 待卡尺实测后冻结加工"
+		(at 21.59 24.13 0)
+		(effects
+			(font
+				(size 2 2)
+			)
+			(justify left)
+		)
+		(uuid b0fee12b-2b27-5231-9479-1fb3f238671b)
+	)
+	(text "01 / SuperMini 接口与预留引脚"
+		(at 25.4 38.1 0)
+		(effects
+			(font
+				(size 2.35 2.35)
+			)
+			(justify left)
+		)
+		(uuid 2817b599-9240-5a56-97fe-97fa4ccab403)
+	)
+	(symbol
+		(lib_id "WaterFlow_Modules:C3_SuperMini")
+		(at 104.14 69.85 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid 4baaad76-92df-5fae-afd1-bcb0032c75bd)
+		(property "Reference" "U2"
+			(at 104.14 49.53 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "ESP32-C3 SuperMini"
+			(at 104.14 53.34 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 104.14 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://documentation.espressif.com/esp32-c3_datasheet_en.pdf"
+			(at 104.14 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "5V"
+			(uuid 0dfc0ddc-7aa4-5643-baa3-65eedc3cdfb4)
+		)
+		(pin "3V3"
+			(uuid 14b37214-9172-5071-ac86-a17fe81ab44b)
+		)
+		(pin "G"
+			(uuid e146ba54-8181-559c-bab8-204b73b5c4f9)
+		)
+		(pin "D-"
+			(uuid 45e55b83-d219-568a-b19b-e92c5dbb1fa0)
+		)
+		(pin "D+"
+			(uuid 6bffb188-275a-53e3-9791-f1762e6c654b)
+		)
+		(pin "4"
+			(uuid 676d62b6-4acb-5f84-b052-55f6a07b80eb)
+		)
+		(pin "5"
+			(uuid bac7ffa5-cec8-539f-9097-05ff8e1ebb05)
+		)
+		(pin "20"
+			(uuid 2f61a267-9a98-502d-b3aa-74917716b39b)
+		)
+		(pin "21"
+			(uuid 79f2dbc7-44fa-5f7b-adad-2ce43ec5d014)
+		)
+		(pin "10"
+			(uuid 6ff17641-28fc-5b58-bff2-51cfcc8756bb)
+		)
+		(pin "0"
+			(uuid 45c184cd-37ee-57d0-b9cc-66ae1da0b123)
+		)
+		(pin "1"
+			(uuid 2c0ca110-c3c2-5ede-adf6-a8f8f4880933)
+		)
+		(pin "2"
+			(uuid 53ace4b3-58d2-52df-873b-742698ca72e8)
+		)
+		(pin "3"
+			(uuid 16dcff8d-b8ce-5119-bfdd-d3d5e70d9fd6)
+		)
+		(pin "6"
+			(uuid bb6c66a2-d49a-5211-b52d-29879b87a984)
+		)
+		(pin "7"
+			(uuid ab564e51-5ceb-5377-9d93-de174dff3287)
+		)
+		(pin "8"
+			(uuid dac90362-195b-5ccc-b8fb-bf8b9461946b)
+		)
+		(pin "9"
+			(uuid 259a7f86-27c6-568c-aa8a-133bcc893495)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 76.2 58.42)
+		(uuid 6500e95a-1e57-5c31-98c4-e01e8cac4898)
+	)
+	(wire
+		(pts
+			(xy 76.2 60.96) (xy 67.31 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid ef0c826d-4285-5a4a-9d01-aa0db1dfbb2c)
+	)
+	(global_label "3V3_SYS"
+		(shape passive)
+		(at 67.31 60.96 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 60a13c1f-15fe-59bc-830a-6b7b9e688612)
+	)
+	(wire
+		(pts
+			(xy 76.2 63.5) (xy 67.31 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 41e0461f-6c47-585a-b332-dcd076e06a3b)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 67.31 63.5 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 3e72fc2a-ffe9-511f-b841-4fa4816576e4)
+	)
+	(wire
+		(pts
+			(xy 76.2 66.04) (xy 67.31 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 76c3b0ed-4fe6-5313-b09f-b80db2c5355b)
+	)
+	(global_label "USB_DN"
+		(shape passive)
+		(at 67.31 66.04 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 66c7128b-0915-5917-a485-88b545b374c6)
+	)
+	(wire
+		(pts
+			(xy 76.2 68.58) (xy 67.31 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 69a550f0-3d31-5e15-a420-9746bfa404a0)
+	)
+	(global_label "USB_DP"
+		(shape passive)
+		(at 67.31 68.58 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid f502cba3-dd46-5fe6-a53c-8e9bd6c55391)
+	)
+	(wire
+		(pts
+			(xy 76.2 71.12) (xy 67.31 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid d62616b2-671a-5b0f-b18f-01de66fce4c7)
+	)
+	(global_label "LASER_EN"
+		(shape passive)
+		(at 67.31 71.12 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 4b028b55-9efb-5726-98a9-673995f20560)
+	)
+	(wire
+		(pts
+			(xy 76.2 73.66) (xy 67.31 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 196aa84a-30ac-563e-bda4-84332544e191)
+	)
+	(global_label "IMU_INT"
+		(shape passive)
+		(at 67.31 73.66 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 73a87df9-9787-5bc0-8d41-cfb3d5175abf)
+	)
+	(wire
+		(pts
+			(xy 76.2 76.2) (xy 67.31 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 5ac4aa0e-f4ee-5078-a7e2-2e9178cc05a0)
+	)
+	(global_label "UART_RX"
+		(shape passive)
+		(at 67.31 76.2 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid ba48e12b-223b-5c2f-8668-f9296a26a146)
+	)
+	(wire
+		(pts
+			(xy 76.2 78.74) (xy 67.31 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 9148f537-c622-5bf8-b8fa-8b150aace41d)
+	)
+	(global_label "UART_TX"
+		(shape passive)
+		(at 67.31 78.74 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid ba695f10-c605-5b16-9ab0-1f642b2718fb)
+	)
+	(wire
+		(pts
+			(xy 76.2 81.28) (xy 67.31 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 2b734161-da05-5eb9-913f-c2002b1e173d)
+	)
+	(global_label "STATUS_RGB"
+		(shape passive)
+		(at 67.31 81.28 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 4c3fd8d6-5b0b-5e73-81f0-a883a034823c)
+	)
+	(wire
+		(pts
+			(xy 132.08 60.96) (xy 140.97 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid afb4a9c5-8fdb-5779-89ac-e9fdf9ea8534)
+	)
+	(global_label "BTN_MODE"
+		(shape passive)
+		(at 140.97 60.96 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 153d2ef4-d926-52f3-9177-7fbd481a2f61)
+	)
+	(wire
+		(pts
+			(xy 132.08 63.5) (xy 140.97 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid cf3e2322-70f6-532a-bf0e-6b50dbe1634a)
+	)
+	(global_label "BTN_LASER"
+		(shape passive)
+		(at 140.97 63.5 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 287b8080-616a-56b3-a3e0-401036ecf6db)
+	)
+	(no_connect
+		(at 132.08 66.04)
+		(uuid f20de447-7c68-57e6-b5b8-d8d300e1dff6)
+	)
+	(wire
+		(pts
+			(xy 132.08 68.58) (xy 140.97 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid d4b281a9-b9cf-5f6a-9e51-9c119a2ff967)
+	)
+	(global_label "BTN_SHUTTER"
+		(shape passive)
+		(at 140.97 68.58 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid a92f01c9-9e23-5a4f-b194-ed8e36a737e9)
+	)
+	(wire
+		(pts
+			(xy 132.08 71.12) (xy 140.97 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 6480375d-3708-5480-99d9-bb93c252f598)
+	)
+	(global_label "I2C_SDA"
+		(shape passive)
+		(at 140.97 71.12 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 0a2cbec7-51b2-579a-bcfc-bd2d99ebbf5e)
+	)
+	(wire
+		(pts
+			(xy 132.08 73.66) (xy 140.97 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid e2566760-27b8-56ce-b559-147ef454ee8d)
+	)
+	(global_label "I2C_SCL"
+		(shape passive)
+		(at 140.97 73.66 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 43b214c5-fa12-5535-96a2-e97ea5e4988c)
+	)
+	(no_connect
+		(at 132.08 76.2)
+		(uuid bae9f3a4-f65c-5e72-b437-a83255efe5e1)
+	)
+	(no_connect
+		(at 132.08 78.74)
+		(uuid d93698ca-639b-5dc1-954d-40a02f70b20b)
+	)
+	(text "D± 是原 USB-C 焊盘。针排 GPIO2/8/9 外部留空。"
+		(at 25.4 101.6 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid 418efa69-14f5-5d46-8e36-c387934c4fa8)
+	)
+	(text "GPIO20/21 分配 UART1，检查启动日志输出。"
+		(at 25.4 106.68 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid 593e3af8-2ccc-53eb-9e0a-30eaa1ebfdca)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 81.28 128.27 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid 8c2d7086-96a4-5bfd-9470-4ef856ec39f2)
+		(property "Reference" "R3"
+			(at 81.28 120.65 90)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 81.28 124.46 90)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 81.28 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid 4fd33612-e731-5052-9057-4f63752f9800)
+		)
+		(pin "2"
+			(uuid 5b707320-117e-5abd-8413-304f8c6289e5)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 77.47 128.27) (xy 66.04 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 4014a1ba-30f2-54c2-9afb-977c694cc77d)
+	)
+	(global_label "TF_TX"
+		(shape passive)
+		(at 66.04 128.27 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 79889222-0132-545b-8499-3b963fb59b7f)
+	)
+	(wire
+		(pts
+			(xy 85.09 128.27) (xy 96.52 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid a10d55c6-1ff3-5eae-b3bd-aaf17d5c4048)
+	)
+	(global_label "UART_RX"
+		(shape passive)
+		(at 96.52 128.27 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 62b18a1b-57a1-5ac4-8c83-7d6f3ca83bee)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 81.28 146.05 90)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid 9aa88c03-1841-5dea-94b1-920d3486f318)
+		(property "Reference" "R4"
+			(at 81.28 138.43 90)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "1k"
+			(at 81.28 142.24 90)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 81.28 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid e5d7d7de-bd55-5e59-a266-8879b297c78d)
+		)
+		(pin "2"
+			(uuid a01ec164-2265-5e9c-a442-deb94c6d67f7)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 77.47 146.05) (xy 66.04 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 6814d2f3-2fcf-52ce-8e66-75279dd27272)
+	)
+	(global_label "UART_TX"
+		(shape passive)
+		(at 66.04 146.05 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 5f40847f-be18-5e43-8148-60acf3838c9b)
+	)
+	(wire
+		(pts
+			(xy 85.09 146.05) (xy 96.52 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 4c2ebfd7-807b-533a-a608-7370e6ed5fd5)
+	)
+	(global_label "TF_RX"
+		(shape passive)
+		(at 96.52 146.05 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 0dc340e6-dfb8-5641-80b7-5e6704e5d676)
+	)
+	(text "02 / I²C 模块与 CPL 扩展"
+		(at 200.66 38.1 0)
+		(effects
+			(font
+				(size 2.35 2.35)
+			)
+			(justify left)
+		)
+		(uuid 01fdda5f-d487-5196-8bbd-b41c9bf95a91)
+	)
+	(symbol
+		(lib_id "WaterFlow_Modules:GY521")
+		(at 264.16 72.39 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid 61d02acf-c080-5cda-a6cc-ec2b0c450fac)
+		(property "Reference" "U4"
+			(at 264.16 58.42 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "GY-521 / MPU6050"
+			(at 264.16 62.23 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid 17f380dc-4de4-5cbd-b5c7-3e1b89da886a)
+		)
+		(pin "2"
+			(uuid 0cc2dbeb-1dac-57ac-8709-29a06da1b02f)
+		)
+		(pin "3"
+			(uuid 53c960cd-a56f-5882-b260-0e28e4b9edfb)
+		)
+		(pin "4"
+			(uuid c6a53684-1e8b-5e85-8006-8702f4f5dd34)
+		)
+		(pin "5"
+			(uuid 7aaadcf7-afec-50f4-aad1-4895c0b04f06)
+		)
+		(pin "6"
+			(uuid cf461cf6-4672-5c39-822f-ee72226bb8a9)
+		)
+		(pin "7"
+			(uuid cd27dcc7-394a-5251-960d-0a0d4a61c8b3)
+		)
+		(pin "8"
+			(uuid 010f0124-7092-511e-b75a-437a42b152ea)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 247.65 68.58) (xy 238.76 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid c2f8f172-29a5-5b3c-941a-7e43006f4cef)
+	)
+	(global_label "3V3_SYS"
+		(shape passive)
+		(at 238.76 68.58 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 96caf7b8-296d-55e2-b23f-b9b95251125e)
+	)
+	(wire
+		(pts
+			(xy 247.65 71.12) (xy 238.76 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 3a6b43e3-8f96-5e2b-b44e-2577845a3849)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 238.76 71.12 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid e2c13b2c-7493-5d44-bc7a-5cc6fb81fa27)
+	)
+	(wire
+		(pts
+			(xy 247.65 73.66) (xy 238.76 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 66dc0078-d411-5ebc-9518-a88a17d8c1a1)
+	)
+	(global_label "I2C_SCL"
+		(shape passive)
+		(at 238.76 73.66 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 6cba0101-ae16-5099-a2a9-5d55fc34e127)
+	)
+	(wire
+		(pts
+			(xy 247.65 76.2) (xy 238.76 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 067d7803-cd30-5a53-b3c1-d8b959bced42)
+	)
+	(global_label "I2C_SDA"
+		(shape passive)
+		(at 238.76 76.2 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 7065eecb-8e03-56ee-a11d-f47be6757407)
+	)
+	(no_connect
+		(at 280.67 68.58)
+		(uuid 76ec6491-56ae-5111-a216-86ed93f7b4b9)
+	)
+	(no_connect
+		(at 280.67 71.12)
+		(uuid bfe9eb24-8303-5f97-b179-b1f640043bae)
+	)
+	(wire
+		(pts
+			(xy 280.67 73.66) (xy 289.56 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 9f5bd49e-d2f2-531c-b1c1-5837e7c9cfa3)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 289.56 73.66 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid bfcec7ab-5c1f-5df7-8179-189a33152c7b)
+	)
+	(wire
+		(pts
+			(xy 280.67 76.2) (xy 289.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 2567462b-0eb5-56d1-9767-2f63eacea5a9)
+	)
+	(global_label "IMU_INT"
+		(shape passive)
+		(at 289.56 76.2 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 01f23240-3bb9-5603-8308-871f6718c481)
+	)
+	(symbol
+		(lib_id "WaterFlow_Modules:OLED_096_I2C")
+		(at 264.16 104.14 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid 14068bc1-c2b3-5e88-8f02-bf1b18f04ab6)
+		(property "Reference" "U5"
+			(at 264.16 88.9 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "SSD1306 / I2C 0.96″"
+			(at 264.16 92.71 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 264.16 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 264.16 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid 47372abf-c589-5bf3-ad68-84cb2688a1ab)
+		)
+		(pin "2"
+			(uuid d5c28d5f-d389-5b0f-83f4-bac8a0ec9658)
+		)
+		(pin "3"
+			(uuid 4a918c24-700f-5404-98f0-f01ecf624de4)
+		)
+		(pin "4"
+			(uuid e1eded4a-784e-50a4-a33a-09ff8f4f67c4)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 100.33) (xy 237.49 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 175498b2-382d-530c-8d34-1ef9926b76d0)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 237.49 100.33 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid cd72384a-a048-51a8-8dac-31bdf46c4840)
+	)
+	(wire
+		(pts
+			(xy 246.38 102.87) (xy 237.49 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 7b54accf-bbb9-5c21-b95b-904255a0fc2a)
+	)
+	(global_label "3V3_SYS"
+		(shape passive)
+		(at 237.49 102.87 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid c9e1f593-a6eb-5f21-8a9b-b25593c3abd0)
+	)
+	(wire
+		(pts
+			(xy 246.38 105.41) (xy 237.49 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid c1d1c904-49dc-5978-89c2-ac11f1df773c)
+	)
+	(global_label "I2C_SCL"
+		(shape passive)
+		(at 237.49 105.41 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid a7b9d561-c181-5851-beaf-ba562712d2a4)
+	)
+	(wire
+		(pts
+			(xy 246.38 107.95) (xy 237.49 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 93520c70-a8ba-51b0-80d6-9180d9eb2221)
+	)
+	(global_label "I2C_SDA"
+		(shape passive)
+		(at 237.49 107.95 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 22474f7e-2df0-51c8-bd87-2fb7ad266635)
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x04")
+		(at 302.26 140.97 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid fdf9cf23-ebd7-5eac-aebf-67faa5f38b45)
+		(property "Reference" "J4"
+			(at 302.26 129.54 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "J_CPL_EXP / SH1.0-4P"
+			(at 302.26 133.35 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 302.26 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 302.26 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid b51206aa-f6c9-5ac1-b864-c4e471b59f63)
+		)
+		(pin "2"
+			(uuid a42dcdee-bad0-5a36-92b2-2d998ea9029c)
+		)
+		(pin "3"
+			(uuid 510ffcab-8d01-5abf-8322-275dff78ea47)
+		)
+		(pin "4"
+			(uuid 0aa66fbe-5e90-57f9-b801-ac02de9ffab7)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "J4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 138.43) (xy 288.29 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid c1079ae6-2bfa-5669-8765-0ec845ad9be7)
+	)
+	(global_label "5V_SYS"
+		(shape passive)
+		(at 288.29 138.43 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 4a8131bc-8aa0-5dc1-a6e0-2a23179795b0)
+	)
+	(wire
+		(pts
+			(xy 297.18 140.97) (xy 288.29 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 34992f29-d125-594c-9827-23a03a47eaff)
+	)
+	(global_label "GND"
+		(shape passive)
+		(at 288.29 140.97 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 015dc400-abe1-5bb6-8da4-f7c1d9527287)
+	)
+	(wire
+		(pts
+			(xy 297.18 143.51) (xy 288.29 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid dcb76a55-53a6-5fe0-a3fc-79923f1409e9)
+	)
+	(global_label "I2C_SDA"
+		(shape passive)
+		(at 288.29 143.51 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid 31dea18f-0197-52a2-86c6-9b303d40f55f)
+	)
+	(wire
+		(pts
+			(xy 297.18 146.05) (xy 288.29 146.05)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 4339a62a-f667-5eef-909a-b88b0490a2d8)
+	)
+	(global_label "I2C_SCL"
+		(shape passive)
+		(at 288.29 146.05 180)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify right)
+		)
+		(uuid ee582b31-30b5-5ed2-92e6-9ce15c584c84)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 217.17 142.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid 70213816-75ee-58e6-9c55-af164fefe535)
+		(property "Reference" "R5"
+			(at 227.33 139.7 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "4.7k DNP"
+			(at 227.33 143.51 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 217.17 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 217.17 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid 16e2d250-574f-56a5-825a-508bb61c5e74)
+		)
+		(pin "2"
+			(uuid b5f04e7f-0f4d-5609-9669-760510cff87c)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 217.17 138.43) (xy 217.17 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 55789a8f-b62b-5213-9775-0895106ded23)
+	)
+	(global_label "3V3_SYS"
+		(shape passive)
+		(at 217.17 133.35 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 99072282-048e-58b7-a0ee-7aac74da94ce)
+	)
+	(wire
+		(pts
+			(xy 217.17 146.05) (xy 217.17 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 31c27973-f0b6-5613-a825-76d2ea635e79)
+	)
+	(global_label "I2C_SDA"
+		(shape passive)
+		(at 217.17 151.13 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 3c457e25-e03f-5add-a07e-1011b3e9f820)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 246.38 142.24 0)
+		(unit 1)
+		(in_bom yes)
+		(on_board yes)
+		(dnp yes)
+		(uuid cb290bbd-3a4c-5ae8-9764-19e8cae365c5)
+		(property "Reference" "R6"
+			(at 256.54 139.7 0)
+			(effects
+				(font
+					(size 1.08 1.08)
+				)
+			)
+		)
+		(property "Value" "4.7k DNP"
+			(at 256.54 143.51 0)
+			(effects
+				(font
+					(size 1.18 1.18)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 246.38 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 246.38 142.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid 76660ee4-c031-5635-b869-6919c9fd2483)
+		)
+		(pin "2"
+			(uuid 9fb4e7d2-84de-5d7b-bd0c-c1bc00814fbb)
+		)
+		(instances
+			(project "water_flow_sync_v2"
+				(path "/928f538a-942b-5397-8c3d-86c81f7e5056/8e74fcaf-65da-595f-a147-04c795c2ac7c"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 246.38 138.43) (xy 246.38 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid 31f01ef1-6417-5780-8c45-508b6c703750)
+	)
+	(global_label "3V3_SYS"
+		(shape passive)
+		(at 246.38 133.35 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 3046077a-8856-50b1-ba95-ad9944fbf84d)
+	)
+	(wire
+		(pts
+			(xy 246.38 146.05) (xy 246.38 151.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid a2d65f89-9b0d-5ef4-9ce2-a12b6e05059b)
+	)
+	(global_label "I2C_SCL"
+		(shape passive)
+		(at 246.38 151.13 0)
+		(effects
+			(font
+				(size 1.05 1.05)
+			)
+			(justify left)
+		)
+		(uuid 72f4ea5f-0f9a-5540-811f-7d8503196a10)
+	)
+	(text "模块上拉确认前，底板上拉默认 DNP。CPL 电源 5 V，信号 3.3 V。"
+		(at 200.66 167.64 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid 6c0c3620-608e-54a8-b836-c384397fd519)
+	)
+	(text "首次 100 kHz，波形核查后验证 400 kHz。模块针序按到货件核对。"
+		(at 200.66 172.72 0)
+		(effects
+			(font
+				(size 1.7 1.7)
+			)
+			(justify left)
+		)
+		(uuid 044e7a99-d1e1-51cb-b974-ba38e0f9eb8f)
+	)
+	(embedded_fonts no)
+)

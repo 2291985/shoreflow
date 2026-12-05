@@ -1,0 +1,69 @@
+{
+  "fixture_version": 1,
+  "algorithm_version": "0.2.0",
+  "sources": {
+    "flowcore.py": "0e5b534d3d41d9deb8e75fc894067ef85a2fd62e5af673824eb581fc902f383c",
+    "demo.py": "dbee9c22ec89425263dfd97aadf4b50c3e906b88388558ab6f24f86faeca53d2"
+  },
+  "python": "3.14.5",
+  "opencv": "5.1.0",
+  "numpy": "2.4.6",
+  "cases": [
+    {
+      "id": "right",
+      "sha256": "60738daefc31727c1d2ab7c777af296558d04dc9bf112b0eadb13c3af4502ca7"
+    },
+    {
+      "id": "left",
+      "sha256": "c206fa23ecb3e4b7f690158c68743e2219d2dbed99101c2ebfba3feba0df8f47"
+    },
+    {
+      "id": "diagonal",
+      "sha256": "a2947449f85c62c8b02d69b4457a533ea403792a154d9651f3db746ef884e0c5"
+    },
+    {
+      "id": "zero",
+      "sha256": "b1170c019f481da9f13842dd804c42253a7d58cff4d121f6019aaef32f43868f"
+    },
+    {
+      "id": "flat",
+      "sha256": "e719a977e395a858b86aef1f2f632e708450df534aa1d066e806c2eeb73d237b"
+    },
+    {
+      "id": "camera_motion",
+      "sha256": "e58e0e28543522dc0452068caf281c8dba8c83197d89bb675ece16846eb42897"
+    },
+    {
+      "id": "search_range",
+      "sha256": "c024e566165650b7f989f645754c52bfe09e9c0402dd5ffecd98766afe8426b9"
+    },
+    {
+      "id": "dt_too_short",
+      "sha256": "746a1618da4c810e1e32dfcbf5cd47ad72993b750849631376eb75cc0b6d41d3"
+    },
+    {
+      "id": "dt_gap",
+      "sha256": "b4a7005d343772f014d198a30454158889103446f7d45cc2fa79cf0c3aa41891"
+    },
+    {
+      "id": "thin_calibration",
+      "sha256": "050844ebbdaa7cfa98c4be12b0642bf9907ac9f8573731717b53826da8df5ee3"
+    },
+    {
+      "id": "shifted_corner_ids",
+      "sha256": "ec901623e8c0c06574db0c5ee929b0e138cebafccc2474ea1e056fbf25aede44"
+    },
+    {
+      "id": "periodic_peak_horizontal",
+      "sha256": "7e8fa9791385c4f1497989b8e25ac5199aeefa05aebacd32e4575ccae7027284"
+    },
+    {
+      "id": "periodic_peak_vertical",
+      "sha256": "8cc30cad1d0b6cf3d73e81c9b3b84227a3e0cd22722b7d0cce345b889ef6e772"
+    },
+    {
+      "id": "historical_synthetic",
+      "sha256": "5ededca3f9a724e18070ea6a851336ab4ce71d86a068f155051c4f681395de0c"
+    }
+  ]
+}

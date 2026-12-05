@@ -1,0 +1,21 @@
+{
+  "tag": "A2",
+  "summary": {
+    "verdict": "定量有效",
+    "verdictType": "metric",
+    "speed": "0.08 m/s",
+    "sub": "29 帧稳态聚合 · 原始灰度 · 近零速 0 · 非零速 8 · 撤数／拒测 0 · 单帧平均 67% / 稳态聚合 100%",
+    "direction": "↗ 24°",
+    "coverage": "67%",
+    "rms": "0.00 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 8/8 · 稳像通过 100%",
+    "timing": "标定 1.17 s · 点击到首样本 2.11 s点击到出凭证 6.01 s · 有效采样率 7.25 Hz单批处理 中位 132 ms / P95 151 ms",
+    "regimeLabel": "缓滞静水 · 缓流 · Fr 0.05",
+    "regimeDetail": "主流 38% · 回流 0% · 漩涡 0% · 死水 63% · TI 39.8% · Rdir 0.95",
+    "hash": "bf2cf30c7546bf94788450c19800f05c8f3c5d442856f383513f398ea6df1f85",
+    "rejections": "低相关/反光 ×49NMT 邻域离群 ×22多峰歧义 ×3正反不一致 ×2",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.14
+  }
+}

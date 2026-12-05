@@ -1,0 +1,14 @@
+{
+  "hud_source": "water_surface_prototype\\eval_phone_vivo_v2458a_013\\screenshots\\02_vgc8_ortho_live.png",
+  "hud_sha256": "ab77d95694e8082e14c6ce9e8433a7b3c277845a2bb4a228c3a9452623f20baa",
+  "hud_dimensions_px": [
+    2800,
+    1260
+  ],
+  "oled_dimensions_px": [
+    128,
+    64
+  ],
+  "oled_display_data": "示意读数",
+  "background": "VGC2020 Video_8, VGC8_video.mp4, frame 0, from the existing project dataset"
+}

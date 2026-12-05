@@ -1,0 +1,47 @@
+{
+  "id": "periodic_peak_vertical",
+  "kind": "window",
+  "provenance": "Seed 127, period 7 px, translation 2 px, diagnostic local window",
+  "truth": {
+    "dx_px": 0,
+    "dy_px": 2
+  },
+  "defect": {
+    "id": "same_axis_competitor_omitted",
+    "corrected_expectation": "Reject the local match as AMBIGUOUS_PEAK"
+  },
+  "request": {
+    "width": 80,
+    "height": 84,
+    "x": 36,
+    "y": 28,
+    "radius": 8
+  },
+  "frames": {
+    "format": "gray8_tight",
+    "width": 80,
+    "height": 84,
+    "count": 2,
+    "sha256": "4b78b308df9d03d06c1fc71481125a6671a1c6a51046fcd195c1dfb1a0352224",
+    "frame_sha256": [
+      "6403f7ed440c97ec61c793f8878196e5ce9bfc52b096ab86171ca87be5e1668c",
+      "f2853feba3a547044c830b3f7c2a03b306bc23ce2726308423a2cd9c117094ef"
+    ]
+  },
+  "expected": {
+    "python": {
+      "match": null,
+      "reason": "ambiguous_peak"
+    },
+    "opencv": {
+      "match": {
+        "dx": -0.0029294110889067134,
+        "dy": 1.9938918015318192,
+        "ncc": 1.0,
+        "gap": 0.7984697818756104,
+        "texture_std": 62.17986259143428
+      },
+      "reason": null
+    }
+  }
+}

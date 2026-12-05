@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "session_id": "right",
+  "segment_id": "001",
+  "timing": {
+    "source": "synthetic",
+    "domain_id": "demo",
+    "unit": "ns"
+  },
+  "geometry": {
+    "width": 320,
+    "height": 240
+  },
+  "frames": [
+    {
+      "id": 0,
+      "timestamp_ns": 0,
+      "y8": {
+        "file": "0.y8",
+        "sha256": "3dd9982228b4aa063e572dbea1b30f62c57a738e9f1bac9a0d6bf318feda30ab"
+      }
+    },
+    {
+      "id": 1,
+      "timestamp_ns": 100000000,
+      "y8": {
+        "file": "1.y8",
+        "sha256": "6c221c541783d401d8e5612ea4489c5f2871e79b407ec9a5e23211d29c329dbf"
+      }
+    },
+    {
+      "id": 2,
+      "timestamp_ns": 200000000,
+      "y8": {
+        "file": "2.y8",
+        "sha256": "496ac6ca60b36efbd9f97584a873bb5fe23f301e5b35a48a0f0290e4816ae756"
+      }
+    },
+    {
+      "id": 3,
+      "timestamp_ns": 300000000,
+      "y8": {
+        "file": "3.y8",
+        "sha256": "18e96499073133afadb36d96126e1d4e5ca2dcc848c59a81a6d78f4456e5fc0e"
+      }
+    }
+  ],
+  "algorithm": {
+    "id": "ncc",
+    "version": "1",
+    "grid_step_px": 24,
+    "window_px": 16,
+    "search_radius_px": 8,
+    "min_dt_ns": 18000000,
+    "max_dt_ns": 300000000,
+    "min_texture_std": 6.0,
+    "min_ncc": 0.65,
+    "min_peak_gap": 0.025,
+    "max_fb_error_px": 1.5,
+    "max_static_motion_px": 0.75,
+    "min_coverage": 0.4,
+    "config_sha256": "0a64c921e284201669eab0b504d6766ffb4e675c8e6481e36214717d4ff9afd7"
+  },
+  "calibration": {
+    "id": "right",
+    "model": "planar_control_points",
+    "control_points": [
+      {
+        "id": "origin",
+        "image_px": [
+          32,
+          207
+        ],
+        "world_m": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": "x",
+        "image_px": [
+          287,
+          207
+        ],
+        "world_m": [
+          2.55,
+          0
+        ]
+      },
+      {
+        "id": "xy",
+        "image_px": [
+          287,
+          48
+        ],
+        "world_m": [
+          2.55,
+          1.59
+        ]
+      },
+      {
+        "id": "y",
+        "image_px": [
+          32,
+          48
+        ],
+        "world_m": [
+          0,
+          1.59
+        ]
+      }
+    ],
+    "image_transform": {
+      "lens_id": "synthetic",
+      "crop_xywh": [
+        0,
+        0,
+        320,
+        240
+      ],
+      "rotation_deg": 0,
+      "mirror_x": false,
+      "preprocess_version": "legacy-gray8-v1"
+    },
+    "water_plane_confirmed": true,
+    "check_distances": []
+  },
+  "roi": {
+    "water_mask_y8": {
+      "file": "water.y8",
+      "sha256": "6468e498588afa1e14f3164aabd1272305b578cd17e00e59fd16ef08c7922d12"
+    },
+    "static_mask_y8": {
+      "file": "static.y8",
+      "sha256": "4c027c7563668109fd25c635abe36e179ec65c35e46885d7738139322646ce9a"
+    }
+  }
+}

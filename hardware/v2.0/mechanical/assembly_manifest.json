@@ -1,0 +1,737 @@
+{
+  "units": "mm",
+  "concept": "V2.0 概念工程稿 · 公开规格建模 · 待卡尺实测后冻结加工",
+  "parts": [
+    {
+      "name": "01_vivo_V2458A",
+      "group": "phone",
+      "material": "phone",
+      "printable": false,
+      "color": "#35393d",
+      "step": "parts/01_vivo_V2458A.step",
+      "stl": "meshes/01_vivo_V2458A.stl"
+    },
+    {
+      "name": "02_display_bezel",
+      "group": "phone",
+      "material": "phone_screen",
+      "printable": false,
+      "color": "#0c1115",
+      "step": "parts/02_display_bezel.step",
+      "stl": "meshes/02_display_bezel.stl"
+    },
+    {
+      "name": "03_display_HUD",
+      "group": "phone",
+      "material": "hud",
+      "printable": false,
+      "color": "#242a2d",
+      "step": "parts/03_display_HUD.step",
+      "stl": "meshes/03_display_HUD.stl"
+    },
+    {
+      "name": "04_camera_carrier",
+      "group": "phone",
+      "material": "phone",
+      "printable": false,
+      "color": "#35393d",
+      "step": "parts/04_camera_carrier.step",
+      "stl": "meshes/04_camera_carrier.stl"
+    },
+    {
+      "name": "05_camera_ring",
+      "group": "phone",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/05_camera_ring.step",
+      "stl": "meshes/05_camera_ring.stl"
+    },
+    {
+      "name": "06_camera_cover",
+      "group": "phone",
+      "material": "phone_screen",
+      "printable": false,
+      "color": "#0c1115",
+      "step": "parts/06_camera_cover.step",
+      "stl": "meshes/06_camera_cover.stl"
+    },
+    {
+      "name": "07_camera_aperture_1",
+      "group": "phone",
+      "material": "lens",
+      "printable": false,
+      "color": "#1b303b",
+      "step": "parts/07_camera_aperture_1.step",
+      "stl": "meshes/07_camera_aperture_1.stl"
+    },
+    {
+      "name": "07_camera_aperture_2",
+      "group": "phone",
+      "material": "lens",
+      "printable": false,
+      "color": "#1b303b",
+      "step": "parts/07_camera_aperture_2.step",
+      "stl": "meshes/07_camera_aperture_2.stl"
+    },
+    {
+      "name": "07_camera_aperture_3",
+      "group": "phone",
+      "material": "lens",
+      "printable": false,
+      "color": "#1b303b",
+      "step": "parts/07_camera_aperture_3.step",
+      "stl": "meshes/07_camera_aperture_3.stl"
+    },
+    {
+      "name": "07_camera_aperture_4",
+      "group": "phone",
+      "material": "phone_screen",
+      "printable": false,
+      "color": "#0c1115",
+      "step": "parts/07_camera_aperture_4.step",
+      "stl": "meshes/07_camera_aperture_4.stl"
+    },
+    {
+      "name": "08_phone_volume",
+      "group": "phone",
+      "material": "gray",
+      "printable": false,
+      "color": "#78818b",
+      "step": "parts/08_phone_volume.step",
+      "stl": "meshes/08_phone_volume.stl"
+    },
+    {
+      "name": "08_phone_power",
+      "group": "phone",
+      "material": "gray",
+      "printable": false,
+      "color": "#78818b",
+      "step": "parts/08_phone_power.step",
+      "stl": "meshes/08_phone_power.stl"
+    },
+    {
+      "name": "10_PETG_cage",
+      "group": "cage",
+      "material": "petg",
+      "printable": true,
+      "color": "#303840",
+      "step": "parts/10_PETG_cage.step",
+      "stl": "meshes/10_PETG_cage.stl"
+    },
+    {
+      "name": "11_coldshoe_receiver",
+      "group": "cage",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/11_coldshoe_receiver.step",
+      "stl": "meshes/11_coldshoe_receiver.stl"
+    },
+    {
+      "name": "12_silicone_pad_1",
+      "group": "cage",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/12_silicone_pad_1.step",
+      "stl": "meshes/12_silicone_pad_1.stl"
+    },
+    {
+      "name": "12_silicone_pad_2",
+      "group": "cage",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/12_silicone_pad_2.step",
+      "stl": "meshes/12_silicone_pad_2.stl"
+    },
+    {
+      "name": "13_cage_clamp_116",
+      "group": "cage",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/13_cage_clamp_116.step",
+      "stl": "meshes/13_cage_clamp_116.stl"
+    },
+    {
+      "name": "13_cage_clamp_133",
+      "group": "cage",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/13_cage_clamp_133.step",
+      "stl": "meshes/13_cage_clamp_133.stl"
+    },
+    {
+      "name": "14_cage_bridge_screw",
+      "group": "cage",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/14_cage_bridge_screw.step",
+      "stl": "meshes/14_cage_bridge_screw.stl"
+    },
+    {
+      "name": "15_CPL52_PETG_seat",
+      "group": "optic",
+      "material": "petg_dark",
+      "printable": true,
+      "color": "#252b32",
+      "step": "parts/15_CPL52_PETG_seat.step",
+      "stl": "meshes/15_CPL52_PETG_seat.stl"
+    },
+    {
+      "name": "16_CPL52_rotation_ring",
+      "group": "optic",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/16_CPL52_rotation_ring.step",
+      "stl": "meshes/16_CPL52_rotation_ring.stl"
+    },
+    {
+      "name": "17_CPL52_optical_glass",
+      "group": "optic",
+      "material": "cpl",
+      "printable": false,
+      "color": "#8bb7ad",
+      "step": "parts/17_CPL52_optical_glass.step",
+      "stl": "meshes/17_CPL52_optical_glass.stl"
+    },
+    {
+      "name": "20_sync_PETG_rear_shell",
+      "group": "sync_rear",
+      "material": "petg",
+      "printable": true,
+      "color": "#303840",
+      "step": "parts/20_sync_PETG_rear_shell.step",
+      "stl": "meshes/20_sync_PETG_rear_shell.stl"
+    },
+    {
+      "name": "21_sync_PETG_operator_panel",
+      "group": "sync_face",
+      "material": "petg_dark",
+      "printable": true,
+      "color": "#252b32",
+      "step": "parts/21_sync_PETG_operator_panel.step",
+      "stl": "meshes/21_sync_PETG_operator_panel.stl"
+    },
+    {
+      "name": "22_brass_1-4_20_upper",
+      "group": "sync_rear",
+      "material": "brass",
+      "printable": false,
+      "color": "#c08c42",
+      "step": "parts/22_brass_1-4_20_upper.step",
+      "stl": "meshes/22_brass_1-4_20_upper.stl"
+    },
+    {
+      "name": "22_brass_1-4_20_lower",
+      "group": "sync_rear",
+      "material": "brass",
+      "printable": false,
+      "color": "#c08c42",
+      "step": "parts/22_brass_1-4_20_lower.step",
+      "stl": "meshes/22_brass_1-4_20_lower.stl"
+    },
+    {
+      "name": "23_panel_shutter",
+      "group": "sync_face",
+      "material": "blue",
+      "printable": false,
+      "color": "#2c7fb7",
+      "step": "parts/23_panel_shutter.step",
+      "stl": "meshes/23_panel_shutter.stl"
+    },
+    {
+      "name": "23_panel_mode",
+      "group": "sync_face",
+      "material": "gray",
+      "printable": false,
+      "color": "#78818b",
+      "step": "parts/23_panel_mode.step",
+      "stl": "meshes/23_panel_mode.stl"
+    },
+    {
+      "name": "23_panel_optical_trigger",
+      "group": "sync_face",
+      "material": "orange",
+      "printable": false,
+      "color": "#e08339",
+      "step": "parts/23_panel_optical_trigger.step",
+      "stl": "meshes/23_panel_optical_trigger.stl"
+    },
+    {
+      "name": "23_panel_power",
+      "group": "sync_face",
+      "material": "led_green",
+      "printable": false,
+      "color": "#4ad69b",
+      "step": "parts/23_panel_power.step",
+      "stl": "meshes/23_panel_power.stl"
+    },
+    {
+      "name": "23_panel_status",
+      "group": "sync_face",
+      "material": "led_blue",
+      "printable": false,
+      "color": "#4bb1f1",
+      "step": "parts/23_panel_status.step",
+      "stl": "meshes/23_panel_status.stl"
+    },
+    {
+      "name": "23_panel_optional",
+      "group": "sync_face",
+      "material": "led_off",
+      "printable": false,
+      "color": "#351d24",
+      "step": "parts/23_panel_optional.step",
+      "stl": "meshes/23_panel_optional.stl"
+    },
+    {
+      "name": "24_safety_switch_frame",
+      "group": "sync_face",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/24_safety_switch_frame.step",
+      "stl": "meshes/24_safety_switch_frame.stl"
+    },
+    {
+      "name": "25_safety_switch_off",
+      "group": "sync_face",
+      "material": "red",
+      "printable": false,
+      "color": "#b63e3b",
+      "step": "parts/25_safety_switch_off.step",
+      "stl": "meshes/25_safety_switch_off.stl"
+    },
+    {
+      "name": "26_oled_bezel",
+      "group": "sync_face",
+      "material": "phone_screen",
+      "printable": false,
+      "color": "#0c1115",
+      "step": "parts/26_oled_bezel.step",
+      "stl": "meshes/26_oled_bezel.stl"
+    },
+    {
+      "name": "27_oled_screen",
+      "group": "sync_face",
+      "material": "oled",
+      "printable": false,
+      "color": "#121c22",
+      "step": "parts/27_oled_screen.step",
+      "stl": "meshes/27_oled_screen.stl"
+    },
+    {
+      "name": "28_oled_driver_PCB",
+      "group": "sync_boards",
+      "material": "board",
+      "printable": false,
+      "color": "#226357",
+      "step": "parts/28_oled_driver_PCB.step",
+      "stl": "meshes/28_oled_driver_PCB.stl"
+    },
+    {
+      "name": "28_oled_spacer_1",
+      "group": "sync_boards",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/28_oled_spacer_1.step",
+      "stl": "meshes/28_oled_spacer_1.stl"
+    },
+    {
+      "name": "28_oled_spacer_2",
+      "group": "sync_boards",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/28_oled_spacer_2.step",
+      "stl": "meshes/28_oled_spacer_2.stl"
+    },
+    {
+      "name": "29_ESP32_C3_SuperMini_PCB",
+      "group": "sync_boards",
+      "material": "board",
+      "printable": false,
+      "color": "#226357",
+      "step": "parts/29_ESP32_C3_SuperMini_PCB.step",
+      "stl": "meshes/29_ESP32_C3_SuperMini_PCB.stl"
+    },
+    {
+      "name": "30_ESP32_C3_SuperMini_chip",
+      "group": "sync_boards",
+      "material": "chip",
+      "printable": false,
+      "color": "#1b2026",
+      "step": "parts/30_ESP32_C3_SuperMini_chip.step",
+      "stl": "meshes/30_ESP32_C3_SuperMini_chip.stl"
+    },
+    {
+      "name": "31_ESP32_C3_SuperMini_header",
+      "group": "sync_boards",
+      "material": "gold",
+      "printable": false,
+      "color": "#c39f50",
+      "step": "parts/31_ESP32_C3_SuperMini_header.step",
+      "stl": "meshes/31_ESP32_C3_SuperMini_header.stl"
+    },
+    {
+      "name": "29_GY521_MPU6050_PCB",
+      "group": "sync_boards",
+      "material": "board",
+      "printable": false,
+      "color": "#226357",
+      "step": "parts/29_GY521_MPU6050_PCB.step",
+      "stl": "meshes/29_GY521_MPU6050_PCB.stl"
+    },
+    {
+      "name": "30_GY521_MPU6050_chip",
+      "group": "sync_boards",
+      "material": "chip",
+      "printable": false,
+      "color": "#1b2026",
+      "step": "parts/30_GY521_MPU6050_chip.step",
+      "stl": "meshes/30_GY521_MPU6050_chip.stl"
+    },
+    {
+      "name": "31_GY521_MPU6050_header",
+      "group": "sync_boards",
+      "material": "gold",
+      "printable": false,
+      "color": "#c39f50",
+      "step": "parts/31_GY521_MPU6050_header.step",
+      "stl": "meshes/31_GY521_MPU6050_header.stl"
+    },
+    {
+      "name": "32_TRS_jack",
+      "group": "sync_face",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/32_TRS_jack.step",
+      "stl": "meshes/32_TRS_jack.stl"
+    },
+    {
+      "name": "40_top_PETG_measurement_box",
+      "group": "head",
+      "material": "petg",
+      "printable": true,
+      "color": "#303840",
+      "step": "parts/40_top_PETG_measurement_box.step",
+      "stl": "meshes/40_top_PETG_measurement_box.stl"
+    },
+    {
+      "name": "41_top_PETG_access_lid",
+      "group": "head",
+      "material": "petg_dark",
+      "printable": true,
+      "color": "#252b32",
+      "step": "parts/41_top_PETG_access_lid.step",
+      "stl": "meshes/41_top_PETG_access_lid.stl"
+    },
+    {
+      "name": "42_coldshoe_slide",
+      "group": "head",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/42_coldshoe_slide.step",
+      "stl": "meshes/42_coldshoe_slide.stl"
+    },
+    {
+      "name": "43_TF_Luna_A05",
+      "group": "head",
+      "material": "chip",
+      "printable": false,
+      "color": "#1b2026",
+      "step": "parts/43_TF_Luna_A05.step",
+      "stl": "meshes/43_TF_Luna_A05.stl"
+    },
+    {
+      "name": "44_TF_Luna_face",
+      "group": "head",
+      "material": "phone_screen",
+      "printable": false,
+      "color": "#0c1115",
+      "step": "parts/44_TF_Luna_face.step",
+      "stl": "meshes/44_TF_Luna_face.stl"
+    },
+    {
+      "name": "43_TOF_window_1",
+      "group": "head",
+      "material": "lens",
+      "printable": false,
+      "color": "#1b303b",
+      "step": "parts/43_TOF_window_1.step",
+      "stl": "meshes/43_TOF_window_1.stl"
+    },
+    {
+      "name": "43_TOF_window_2",
+      "group": "head",
+      "material": "lens",
+      "printable": false,
+      "color": "#1b303b",
+      "step": "parts/43_TOF_window_2.step",
+      "stl": "meshes/43_TOF_window_2.stl"
+    },
+    {
+      "name": "45_optional_optical_blank_1",
+      "group": "head",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/45_optional_optical_blank_1.step",
+      "stl": "meshes/45_optional_optical_blank_1.stl"
+    },
+    {
+      "name": "45_optional_optical_blank_2",
+      "group": "head",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/45_optional_optical_blank_2.step",
+      "stl": "meshes/45_optional_optical_blank_2.stl"
+    },
+    {
+      "name": "50_PH6_supported_harness",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/50_PH6_supported_harness.step",
+      "stl": "meshes/50_PH6_supported_harness.stl"
+    },
+    {
+      "name": "51_USB_C_short_cable",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/51_USB_C_short_cable.step",
+      "stl": "meshes/51_USB_C_short_cable.stl"
+    },
+    {
+      "name": "52_USB_C_phone_90deg",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/52_USB_C_phone_90deg.step",
+      "stl": "meshes/52_USB_C_phone_90deg.stl"
+    },
+    {
+      "name": "53_USB_C_box_plug",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/53_USB_C_box_plug.step",
+      "stl": "meshes/53_USB_C_box_plug.stl"
+    },
+    {
+      "name": "54_PH6_top_plug",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/54_PH6_top_plug.step",
+      "stl": "meshes/54_PH6_top_plug.stl"
+    },
+    {
+      "name": "55_PH6_base_plug",
+      "group": "harness",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/55_PH6_base_plug.step",
+      "stl": "meshes/55_PH6_base_plug.stl"
+    },
+    {
+      "name": "60_tripod_ball",
+      "group": "tripod",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/60_tripod_ball.step",
+      "stl": "meshes/60_tripod_ball.stl"
+    },
+    {
+      "name": "61_tripod_platform",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/61_tripod_platform.step",
+      "stl": "meshes/61_tripod_platform.stl"
+    },
+    {
+      "name": "62_tripod_screw",
+      "group": "tripod",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/62_tripod_screw.step",
+      "stl": "meshes/62_tripod_screw.stl"
+    },
+    {
+      "name": "63_tripod_stem",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/63_tripod_stem.step",
+      "stl": "meshes/63_tripod_stem.stl"
+    },
+    {
+      "name": "64_tripod_leg_hub",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/64_tripod_leg_hub.step",
+      "stl": "meshes/64_tripod_leg_hub.stl"
+    },
+    {
+      "name": "65_tripod_collar",
+      "group": "tripod",
+      "material": "petg_dark",
+      "printable": false,
+      "color": "#252b32",
+      "step": "parts/65_tripod_collar.step",
+      "stl": "meshes/65_tripod_collar.stl"
+    },
+    {
+      "name": "66_tripod_leg_1_upper",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/66_tripod_leg_1_upper.step",
+      "stl": "meshes/66_tripod_leg_1_upper.stl"
+    },
+    {
+      "name": "67_tripod_leg_1_lower",
+      "group": "tripod",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/67_tripod_leg_1_lower.step",
+      "stl": "meshes/67_tripod_leg_1_lower.stl"
+    },
+    {
+      "name": "68_tripod_leg_1_tip",
+      "group": "tripod",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/68_tripod_leg_1_tip.step",
+      "stl": "meshes/68_tripod_leg_1_tip.stl"
+    },
+    {
+      "name": "66_tripod_leg_2_upper",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/66_tripod_leg_2_upper.step",
+      "stl": "meshes/66_tripod_leg_2_upper.stl"
+    },
+    {
+      "name": "67_tripod_leg_2_lower",
+      "group": "tripod",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/67_tripod_leg_2_lower.step",
+      "stl": "meshes/67_tripod_leg_2_lower.stl"
+    },
+    {
+      "name": "68_tripod_leg_2_tip",
+      "group": "tripod",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/68_tripod_leg_2_tip.step",
+      "stl": "meshes/68_tripod_leg_2_tip.stl"
+    },
+    {
+      "name": "66_tripod_leg_3_upper",
+      "group": "tripod",
+      "material": "aluminum",
+      "printable": false,
+      "color": "#404952",
+      "step": "parts/66_tripod_leg_3_upper.step",
+      "stl": "meshes/66_tripod_leg_3_upper.stl"
+    },
+    {
+      "name": "67_tripod_leg_3_lower",
+      "group": "tripod",
+      "material": "machined",
+      "printable": false,
+      "color": "#747d86",
+      "step": "parts/67_tripod_leg_3_lower.step",
+      "stl": "meshes/67_tripod_leg_3_lower.stl"
+    },
+    {
+      "name": "68_tripod_leg_3_tip",
+      "group": "tripod",
+      "material": "rubber",
+      "printable": false,
+      "color": "#22282b",
+      "step": "parts/68_tripod_leg_3_tip.step",
+      "stl": "meshes/68_tripod_leg_3_tip.stl"
+    }
+  ],
+  "cable_lengths": {
+    "PH_centreline_mm": 190.1238898038469,
+    "USB_centreline_mm": 151.2588898038469
+  },
+  "exploded_offsets_mm": {
+    "head": [
+      0,
+      39,
+      3
+    ],
+    "cage": [
+      0,
+      0,
+      0
+    ],
+    "phone": [
+      12,
+      6,
+      -51
+    ],
+    "optic": [
+      -12,
+      6,
+      55
+    ],
+    "sync_rear": [
+      0,
+      -27,
+      0
+    ],
+    "sync_face": [
+      0,
+      -27,
+      -29
+    ],
+    "sync_boards": [
+      0,
+      -27,
+      -14
+    ],
+    "tripod": [
+      0,
+      -44,
+      0
+    ]
+  },
+  "section_x_mm": 80.005
+}

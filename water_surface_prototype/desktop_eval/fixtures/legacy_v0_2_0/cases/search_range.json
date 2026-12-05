@@ -1,0 +1,1112 @@
+{
+  "id": "search_range",
+  "kind": "batch",
+  "provenance": "demo.make_demo",
+  "truth": {
+    "status": "rejected"
+  },
+  "defect": null,
+  "request": {
+    "payload": {
+      "schema_version": 1,
+      "source_kind": "synthetic",
+      "timing_source": "synthetic_ground_truth",
+      "fixed_camera_confirmed": true,
+      "width": 320,
+      "height": 240,
+      "calibration": {
+        "points": [
+          [
+            32,
+            48
+          ],
+          [
+            287,
+            48
+          ],
+          [
+            287,
+            207
+          ],
+          [
+            32,
+            207
+          ]
+        ],
+        "width_m": 2.55,
+        "height_m": 1.59,
+        "water_plane_confirmed": true
+      },
+      "static_region": [
+        8,
+        8,
+        120,
+        34
+      ],
+      "label": "合成纹理平移 · 非河流实测",
+      "ground_truth": {
+        "vx_m_s": 1.3,
+        "vy_m_s": 0.0
+      }
+    },
+    "timestamps_s": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "width": 320,
+    "height": 240
+  },
+  "frames": {
+    "format": "gray8_tight",
+    "width": 320,
+    "height": 240,
+    "count": 4,
+    "sha256": "08290ad2fe9a3f09729143a659fdfd2f8b4d6dbe7b86e34c34abc40bb9896d78",
+    "frame_sha256": [
+      "3dd9982228b4aa063e572dbea1b30f62c57a738e9f1bac9a0d6bf318feda30ab",
+      "64da14282365036aefe864fa0d82f593fc56a41638167f87db975d8057d1d55e",
+      "9dc5292ac5d1c1e6bf5e94afe53562586acb44fcc9aa12234a70c2463bdd67da",
+      "3c7c14b943653df1edd30d8152458866be97a0363245a134817bcdee728ccc6c"
+    ]
+  },
+  "expected": {
+    "python": {
+      "schema_version": 1,
+      "algorithm_version": "0.2.0",
+      "engine": "coarse_to_fine_ncc_piv",
+      "engine_backend": "python",
+      "status": "rejected",
+      "source_kind": "synthetic",
+      "source_metadata": {
+        "label": "合成纹理平移 · 非河流实测"
+      },
+      "timing_source": "synthetic_ground_truth",
+      "thresholds": {
+        "min_std": 6.0,
+        "min_ncc": 0.65,
+        "min_peak_gap": 0.025,
+        "max_fb_error_px": 1.5,
+        "max_static_motion_px": 0.75,
+        "min_pair_fraction": 0.5,
+        "min_coverage": 0.4
+      },
+      "calibration": {
+        "points": [
+          [
+            32,
+            48
+          ],
+          [
+            287,
+            48
+          ],
+          [
+            287,
+            207
+          ],
+          [
+            32,
+            207
+          ]
+        ],
+        "width_m": 2.55,
+        "height_m": 1.59,
+        "water_plane_confirmed": true
+      },
+      "homography_image_to_m": [
+        0.01,
+        0.0,
+        -0.32,
+        8.673617379884035e-19,
+        -0.01,
+        2.07,
+        0.0,
+        1.0268433450103189e-18,
+        1.0
+      ],
+      "static_region": [
+        8,
+        8,
+        120,
+        34
+      ],
+      "width": 320,
+      "height": 240,
+      "frames": 4,
+      "timestamps_s": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "vectors": [
+        {
+          "x_px": 48,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999998,
+          "y_m": 1.3499999999999999
+        },
+        {
+          "x_px": 72,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999997,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 96,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 120,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 144,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 168,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 192,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 216,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.84,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 240,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.08,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 264,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.3200000000000003,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 48,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999998,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 72,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999997,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 96,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 120,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 144,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 168,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 192,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999999,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 216,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.84,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 240,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.08,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 264,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.3200000000000003,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 48,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 72,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 96,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 120,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 144,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 168,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 192,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 216,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 240,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 264,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 48,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 72,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 96,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 120,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 144,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 168,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 192,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 216,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 240,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 264,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 48,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 72,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 96,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 120,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 144,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 168,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 192,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 216,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 240,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 264,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.39
+        }
+      ],
+      "pair_records": [
+        {
+          "index": 0,
+          "dt_s": 0.1,
+          "accepted": true,
+          "static_motion_px": 0.00487344254355254,
+          "valid_cells": 0
+        },
+        {
+          "index": 1,
+          "dt_s": 0.1,
+          "accepted": true,
+          "static_motion_px": 0.00487344254355254,
+          "valid_cells": 0
+        },
+        {
+          "index": 2,
+          "dt_s": 0.09999999999999998,
+          "accepted": true,
+          "static_motion_px": 0.00487344254355254,
+          "valid_cells": 0
+        }
+      ],
+      "rejection_counts": {
+        "poor_match": 150
+      },
+      "input_sha256": "08290ad2fe9a3f09729143a659fdfd2f8b4d6dbe7b86e34c34abc40bb9896d78",
+      "config_sha256": "45f9b30c946b89389d22abf7ac649d2c90f6da02e45bbb74fb62f360a04c2edc",
+      "warnings": [
+        "有效网格不足，拒绝给出整体速度；请查看拒测原因后重采。",
+        "合成纹理平移数据，仅验证算法链路，不是河流实测。",
+        "这是未经实水验证的探索性测量，不代表仪器精度。",
+        "覆盖率指可分析网格点覆盖率，不等于完整水面面积覆盖率。",
+        "四点拟合不能独立验证标定精度；另需检查点及参考测量。",
+        "未进行镜头畸变校正、相机运动补偿或波速与水流速度分离。",
+        "静止参照只检查一个局部窗口，不能排除全部转动、视差或电子防抖影响。"
+      ],
+      "coordinate_convention": "x向矩形右侧、y向上；方向从+x逆时针计，不是地理方位角。",
+      "summary": {
+        "eligible_grid_cells": 50,
+        "valid_cells": 0,
+        "valid_grid_coverage": 0.0,
+        "median_speed_m_s": null,
+        "median_vx_m_s": null,
+        "median_vy_m_s": null
+      }
+    },
+    "opencv": {
+      "schema_version": 1,
+      "algorithm_version": "0.2.0",
+      "engine": "ncc_matchtemplate_piv",
+      "engine_backend": "opencv",
+      "status": "rejected",
+      "source_kind": "synthetic",
+      "source_metadata": {
+        "label": "合成纹理平移 · 非河流实测"
+      },
+      "timing_source": "synthetic_ground_truth",
+      "thresholds": {
+        "min_std": 6.0,
+        "min_ncc": 0.65,
+        "min_peak_gap": 0.025,
+        "max_fb_error_px": 1.5,
+        "max_static_motion_px": 0.75,
+        "min_pair_fraction": 0.5,
+        "min_coverage": 0.4
+      },
+      "calibration": {
+        "points": [
+          [
+            32,
+            48
+          ],
+          [
+            287,
+            48
+          ],
+          [
+            287,
+            207
+          ],
+          [
+            32,
+            207
+          ]
+        ],
+        "width_m": 2.55,
+        "height_m": 1.59,
+        "water_plane_confirmed": true
+      },
+      "homography_image_to_m": [
+        0.01,
+        0.0,
+        -0.32,
+        8.673617379884035e-19,
+        -0.01,
+        2.07,
+        0.0,
+        1.0268433450103189e-18,
+        1.0
+      ],
+      "static_region": [
+        8,
+        8,
+        120,
+        34
+      ],
+      "width": 320,
+      "height": 240,
+      "frames": 4,
+      "timestamps_s": [
+        0.0,
+        0.1,
+        0.2,
+        0.3
+      ],
+      "vectors": [
+        {
+          "x_px": 48,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999998,
+          "y_m": 1.3499999999999999
+        },
+        {
+          "x_px": 72,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999997,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 96,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 120,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 144,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 168,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 192,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999999,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 216,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.84,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 240,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.08,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 264,
+          "y_px": 72,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.3200000000000003,
+          "y_m": 1.35
+        },
+        {
+          "x_px": 48,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999998,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 72,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999997,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 96,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 120,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 144,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 168,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999999,
+          "y_m": 1.1099999999999999
+        },
+        {
+          "x_px": 192,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999999,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 216,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.84,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 240,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.08,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 264,
+          "y_px": 96,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.3200000000000003,
+          "y_m": 1.11
+        },
+        {
+          "x_px": 48,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 72,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 96,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 120,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.8699999999999997
+        },
+        {
+          "x_px": 144,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 168,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 192,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 216,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 240,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 264,
+          "y_px": 120,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.8699999999999999
+        },
+        {
+          "x_px": 48,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 72,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 96,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 120,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.6299999999999998
+        },
+        {
+          "x_px": 144,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 168,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 192,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 216,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 240,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 264,
+          "y_px": 144,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.63
+        },
+        {
+          "x_px": 48,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.15999999999999995,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 72,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.39999999999999986,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 96,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.6399999999999998,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 120,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 0.8799999999999997,
+          "y_m": 0.3899999999999998
+        },
+        {
+          "x_px": 144,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.1199999999999997,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 168,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.3599999999999997,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 192,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.5999999999999994,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 216,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 1.8399999999999996,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 240,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.0799999999999996,
+          "y_m": 0.39
+        },
+        {
+          "x_px": 264,
+          "y_px": 168,
+          "valid": false,
+          "valid_pairs": 0,
+          "x_m": 2.32,
+          "y_m": 0.39
+        }
+      ],
+      "pair_records": [
+        {
+          "index": 0,
+          "dt_s": 0.1,
+          "accepted": true,
+          "static_motion_px": 0.0048734829738584316,
+          "valid_cells": 0
+        },
+        {
+          "index": 1,
+          "dt_s": 0.1,
+          "accepted": true,
+          "static_motion_px": 0.0048734829738584316,
+          "valid_cells": 0
+        },
+        {
+          "index": 2,
+          "dt_s": 0.09999999999999998,
+          "accepted": true,
+          "static_motion_px": 0.0048734829738584316,
+          "valid_cells": 0
+        }
+      ],
+      "rejection_counts": {
+        "poor_match": 150
+      },
+      "input_sha256": "08290ad2fe9a3f09729143a659fdfd2f8b4d6dbe7b86e34c34abc40bb9896d78",
+      "config_sha256": "fc28fca59992b67522ea8377c3cf78d96ae4bfb88f9871645624f085c4d177c6",
+      "warnings": [
+        "有效网格不足，拒绝给出整体速度；请查看拒测原因后重采。",
+        "合成纹理平移数据，仅验证算法链路，不是河流实测。",
+        "这是未经实水验证的探索性测量，不代表仪器精度。",
+        "覆盖率指可分析网格点覆盖率，不等于完整水面面积覆盖率。",
+        "四点拟合不能独立验证标定精度；另需检查点及参考测量。",
+        "未进行镜头畸变校正、相机运动补偿或波速与水流速度分离。",
+        "静止参照只检查一个局部窗口，不能排除全部转动、视差或电子防抖影响。"
+      ],
+      "coordinate_convention": "x向矩形右侧、y向上；方向从+x逆时针计，不是地理方位角。",
+      "summary": {
+        "eligible_grid_cells": 50,
+        "valid_cells": 0,
+        "valid_grid_coverage": 0.0,
+        "median_speed_m_s": null,
+        "median_vx_m_s": null,
+        "median_vy_m_s": null
+      }
+    }
+  }
+}

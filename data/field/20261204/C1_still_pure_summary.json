@@ -1,0 +1,21 @@
+{
+  "tag": "C1_still_pure",
+  "summary": {
+    "verdict": "测得近零速",
+    "verdictType": "metric",
+    "speed": "0.01 m/s",
+    "sub": "24 帧稳态聚合 · 原始灰度 · 近零速 4 · 非零速 0 · 撤数／拒测 4 · 单帧平均 50% / 稳态聚合 50%",
+    "direction": "—",
+    "coverage": "50%",
+    "rms": "0.00 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 4/8 · 稳像通过 100%",
+    "timing": "标定 1.06 s · 点击到首样本 2.05 s点击到出凭证 6.02 s · 有效采样率 6.00 Hz单批处理 中位 164 ms / P95 177 ms",
+    "regimeLabel": "缓滞静水 · 缓流 · Fr 0.00",
+    "regimeDetail": "主流 0% · 回流 0% · 漩涡 0% · 死水 100% · TI 6.5% · Rdir 0.71",
+    "hash": "bb0e1102c1003157c73a5d9c02ab010b5768ced584e843ca0c0746454dbb0809",
+    "rejections": "弱纹理 ×96",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.29
+  }
+}

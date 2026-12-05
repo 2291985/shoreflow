@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>水面观测台 · 测速原型</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand"><span class="mark">≈</span><div>水面观测台<small>SURFACE FLOW LAB · v0.2</small></div></div><span id="connection" class="pill">正在连接电脑算法端</span></header>
+<main>
+  <section class="intro"><div><div class="eyebrow">从影像到可追溯的测量</div><h1>看见水面运动，<br>先确认它能被测量。</h1><p>固定机位 · 平面标定 · 局部表面速度<br>手机选择视频，电脑执行计算，结果留在本地。</p></div><div class="scope"><strong>首版测量边界</strong><p>白天、近似平面、有可跟踪纹理的水面。</p><p>结果属于探索性估计；尚未完成实水精度验证。</p><span>表面流速 ≠ 水深 ≠ 流量</span></div></section>
+  <div class="workspace">
+    <aside class="card controls">
+      <div class="sectionhead"><span class="number">01</span><h2>导入一段影像</h2></div>
+      <label class="upload">选择手机或电脑视频<input id="videoFile" type="file" accept="video/*"></label>
+      <video id="decoder" class="sourceVideo" muted playsinline preload="metadata" controls></video>
+      <p class="hint">建议横屏。原型在浏览器解码并抽取分析帧，不上传整段视频。</p>
+      <details><summary>或导入带时间戳的帧序列</summary><input id="sequenceFile" type="file" accept="application/json,.json"></details>
+      <div class="divider"></div><span class="label">先体验流程 · 全部为合成数据</span>
+      <div class="demoButtons"><button data-demo="translation">正常平移</button><button data-demo="flat">弱纹理拒测</button><button data-demo="shake">相机移动拒测</button></div>
+      <div class="sectionhead"><span class="number">02</span><h2>定义测量平面</h2></div>
+      <p class="hint">选四个已知矩形的角点：左上 → 右上 → 右下 → 左下。真实边长对应同一水面高程。</p>
+      <div class="two"><label>矩形宽度 / m<input id="widthM" type="number" min="0.05" max="50" step="0.01" value="2.55"></label><label>矩形高度 / m<input id="heightM" type="number" min="0.05" max="50" step="0.01" value="1.59"></label></div>
+      <div class="two"><button id="calibrate" class="selected">选择四个角点</button><button id="staticPick">选择静止参照</button></div>
+      <p id="pickHint" class="hint">先载入数据，再在画面上选点。</p>
+      <label class="check"><input id="planeConfirmed" type="checkbox">四点对应同一水面高程的已知矩形</label>
+      <label class="check"><input id="fixedConfirmed" type="checkbox">拍摄期间机位固定，静止参照不是水面</label>
+      <div class="sectionhead"><span class="number">03</span><h2>计算与留档</h2></div>
+      <div class="two"><label>分析帧数<input id="frameCount" type="number" min="4" max="32" value="12"></label><label>采样间隔 / s<input id="frameInterval" type="number" min="0.02" max="1" step="0.01" value="0.10"></label></div>
+      <button id="analyze" class="primary" disabled>开始分析</button><p class="hint">处理在电脑Python端执行。匹配失败或背景移动时，保留拒测原因。</p>
+    </aside>
+    <section class="right">
+      <div class="card viewer"><div class="viewerHeader"><div><h2>测量画面</h2><p id="sourceLabel">尚未导入 · 可先体验合成演示</p></div><span id="dataBadge" class="pill neutral">等待数据</span></div>
+        <div class="canvasWrap"><canvas id="view" width="640" height="480" aria-label="标定与速度矢量画面"></canvas><div id="empty"><span>≈</span><strong>选择影像，开始一次测量</strong><p>四点标定区域内显示有效网格；虚线框是静止参照。</p></div></div>
+        <div class="legend"><span><i class="green"></i>标定与有效矢量</span><span><i class="orange"></i>静止参照</span><span><i class="gray"></i>无效网格</span><button id="previewFrames" disabled>播放分析帧</button></div>
+        <p class="hint viewerNote">箭头按图像位移方向显示并放大6倍；输出方向角以标定平面+x为0°，不是地理方位角。</p>
+      </div>
+      <div id="statusBox" class="status" role="status" aria-live="polite">准备就绪。先检查尺度、时间戳和静止参照，再计算速度。</div>
+      <div class="metrics"><div class="card"><span>有效网格中位速度</span><strong id="speed">—<small>m/s</small></strong><p>代表所选局部区域，不是断面平均流速</p></div><div class="card"><span>有效网格覆盖率</span><strong id="coverage">—<small>%</small></strong><p>无效网格保留，不使用插值填满</p></div><div class="card"><span>本次计算耗时</span><strong id="elapsed">—<small>s</small></strong><p>基线算法耗时，不代表手机端性能</p></div></div>
+      <div class="card evidence"><div class="viewerHeader"><h2>测量依据</h2><div class="export"><button id="exportJson" disabled>导出JSON</button><button id="exportCsv" disabled>导出CSV</button></div></div><p id="evidenceText">计算后保留标定、逐帧时间、算法版本、阈值及失败记录。</p><div id="reasons"></div><ul id="warnings"><li>四点变换仅建立尺度关系，需额外检查点验证标定精度。</li><li>首版不校正镜头畸变，不补偿手持抖动，不分离波速与水流速度。</li></ul><details><summary>查看本次处理参数与来源</summary><pre id="technical">暂无任务</pre></details></div>
+    </section>
+  </div>
+  <footer>科研原型 · 所有阈值均为待验证的工程初值 · 不输出水深、流量或通航安全结论</footer>
+</main><script src="/app.js"></script>
+</body></html>

@@ -1,0 +1,15 @@
+Id	Description	Qty	Unit	Designators
+1	Cable, 3.5 mm TRS shutter lead, 3 wires	0	m	W3
+2	Cable, 90° USB-C 2.0 · 150–200 mm, 5 wires	0.18	m	W2
+3	Connector, Dry-contact remote, Tip–Sleeve N.O.; Ring NC, 3 pins	1		HANDSWITCH
+4	Connector, Sync box J1 · USB-C Device, CC1/2: Rd, 5 pins	1		J1_SYNC
+5	Connector, Sync box J3 · 3.5 mm TRS, T/R tied at J3, 3 pins	1		J3_REMOTE
+6	Connector, Sync box J5 · JST PH2.0-6P, Pin 1 check, 6 pins	1		J5_BASE
+7	Connector, Top box J6 · JST PH2.0-6P, Internal GH1.25 lead, 6 pins	1		J6_HEAD
+8	Connector, vivo V2458A · USB-C Host, Right-side 90°, 5 pins	1		PHONE
+9	Wire, Keyed PH harness, straight through, 26 AWG, BK	0.22	m	W1
+10	Wire, Keyed PH harness, straight through, 26 AWG, BU	0.22	m	W1
+11	Wire, Keyed PH harness, straight through, 26 AWG, GN	0.22	m	W1
+12	Wire, Keyed PH harness, straight through, 26 AWG, GY	0.22	m	W1
+13	Wire, Keyed PH harness, straight through, 26 AWG, RD	0.22	m	W1
+14	Wire, Keyed PH harness, straight through, 26 AWG, YE	0.22	m	W1

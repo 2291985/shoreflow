@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.22.1)
+project(flow_jni LANGUAGES CXX)
+
+set(FLOW_USE_OPENCV OFF CACHE BOOL "" FORCE)
+set(FLOW_BUILD_REPLAY OFF CACHE BOOL "" FORCE)
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+add_subdirectory("${CMAKE_CURRENT_SOURCE_DIR}/../../../../../core_cpp" shared_core)
+target_compile_options(water_flow_core PRIVATE -O2 -ffp-contract=off)
+add_library(flow_jni SHARED flow_jni.cpp)
+target_compile_features(flow_jni PRIVATE cxx_std_17)
+target_compile_options(flow_jni PRIVATE -O2 -ffp-contract=off -fvisibility=hidden)
+target_link_libraries(flow_jni PRIVATE water_flow_core)

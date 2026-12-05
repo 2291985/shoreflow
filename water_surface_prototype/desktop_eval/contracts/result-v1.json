@@ -1,0 +1,839 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "session_id",
+    "segment_id",
+    "input_sha256",
+    "config_sha256",
+    "build_id",
+    "coordinate_convention",
+    "frame_pair",
+    "cells",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "measurement_profile": {
+      "enum": [
+        "ortho_klt_ptv_v1",
+        "ortho_ptv_piv_hybrid_v1"
+      ]
+    },
+    "source_breakdown": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ptv_only",
+        "piv_only",
+        "fused",
+        "bedlock_rescued"
+      ],
+      "properties": {
+        "ptv_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "piv_only": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fused": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "bedlock_rescued": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "ptv_quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frames_tracked",
+        "bedlock_ratio",
+        "direction_consistency",
+        "static_reflection_protected",
+        "bedlock_withheld",
+        "measurement_state"
+      ],
+      "properties": {
+        "frames_tracked": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15
+        },
+        "bedlock_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "direction_consistency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "static_reflection_protected": {
+          "type": "boolean"
+        },
+        "bedlock_withheld": {
+          "type": "boolean"
+        },
+        "measurement_state": {
+          "enum": [
+            "UNABLE_TO_MEASURE_WITHHELD",
+            "MEASURED_NEAR_ZERO",
+            "MEASURED_FLOW"
+          ]
+        }
+      }
+    },
+    "steady_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frames_sampled",
+        "min_cell_support",
+        "supported_cells",
+        "coverage_ratio",
+        "speed_m_s",
+        "bedlock_ratio",
+        "direction_consistency",
+        "bedlock_withheld",
+        "measurement_state"
+      ],
+      "properties": {
+        "frames_sampled": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "min_cell_support": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "supported_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "coverage_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "speed_m_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "bedlock_ratio": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "direction_consistency": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "bedlock_withheld": {
+          "type": "boolean"
+        },
+        "measurement_state": {
+          "enum": [
+            "UNABLE_TO_MEASURE_WITHHELD",
+            "MEASURED_NEAR_ZERO",
+            "MEASURED_FLOW"
+          ]
+        }
+      }
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "segment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "input_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "build_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "coordinate_convention": {
+      "const": "plane_x_right_y_up_ccw_from_x"
+    },
+    "frame_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_id",
+        "to_id",
+        "dt_ns",
+        "reason",
+        "flags"
+      ],
+      "properties": {
+        "from_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "to_id": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dt_ns": {
+          "type": "integer"
+        },
+        "reason": {
+          "enum": [
+            0,
+            100,
+            101,
+            102,
+            103,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            308
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              100,
+              101,
+              102,
+              103,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              300,
+              301,
+              302,
+              303,
+              304,
+              305,
+              306,
+              307,
+              308,
+              309,
+              400
+            ]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "eligible_cells",
+        "pixel_valid_cells",
+        "metric_valid_cells",
+        "pixel_coverage",
+        "metric_coverage",
+        "median_speed_m_s",
+        "reason"
+      ],
+      "properties": {
+        "eligible_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pixel_valid_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metric_valid_cells": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pixel_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "metric_coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "median_speed_m_s": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        },
+        "reason": {
+          "enum": [
+            0,
+            400
+          ]
+        }
+      }
+    },
+    "flow_regime": {
+      "$ref": "#/$defs/flow_regime"
+    },
+    "gsd_m_per_px": {
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "grid_spacing_m": {
+      "oneOf": [
+        {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ensemble_reference_dt_ns": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "ensemble_pair_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "processing_ms": {
+      "type": "number",
+      "minimum": 0
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Water flow frame pair result v1",
+  "description": "All configured cells are emitted in row-major order. Null carries absence. A valid zero is [0,0] with null direction. Summary denominators use eligible cells before match/measurement rejection.",
+  "$defs": {
+    "point": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 2
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "row",
+        "column",
+        "position_px",
+        "eligible",
+        "pixel_valid",
+        "metric_valid",
+        "displacement_px",
+        "position_m",
+        "velocity_m_s",
+        "direction_deg",
+        "confidence",
+        "diagnostics",
+        "reason",
+        "flags"
+      ],
+      "properties": {
+        "row": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "position_px": {
+          "$ref": "#/$defs/point"
+        },
+        "eligible": {
+          "type": "boolean"
+        },
+        "pixel_valid": {
+          "type": "boolean"
+        },
+        "metric_valid": {
+          "type": "boolean"
+        },
+        "displacement_px": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/point"
+            }
+          ]
+        },
+        "position_m": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/point"
+            }
+          ]
+        },
+        "velocity_m_s": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/point"
+            }
+          ]
+        },
+        "direction_deg": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "exclusiveMaximum": 360
+            }
+          ]
+        },
+        "confidence": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          ]
+        },
+        "diagnostics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "texture_std",
+            "ncc",
+            "peak_gap",
+            "fb_error_px",
+            "temporal_support"
+          ],
+          "properties": {
+            "texture_std": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "ncc": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "peak_gap": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "fb_error_px": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "number"
+                }
+              ]
+            },
+            "temporal_support": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "match_dt_ns": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "reason": {
+          "enum": [
+            0,
+            100,
+            101,
+            102,
+            103,
+            200,
+            201,
+            202,
+            203,
+            204,
+            205,
+            300,
+            301,
+            302,
+            303,
+            304,
+            305,
+            306,
+            307,
+            308,
+            309
+          ]
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              100,
+              101,
+              102,
+              103,
+              200,
+              201,
+              202,
+              203,
+              204,
+              205,
+              300,
+              301,
+              302,
+              303,
+              304,
+              305,
+              306,
+              307,
+              308,
+              309,
+              400
+            ]
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pixel_valid": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "metric_valid": {
+                "const": false
+              },
+              "displacement_px": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "eligible": {
+                "const": true
+              },
+              "displacement_px": {
+                "$ref": "#/$defs/point"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_valid": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "velocity_m_s": {
+                "type": "null"
+              },
+              "direction_deg": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "velocity_m_s": {
+                "$ref": "#/$defs/point"
+              },
+              "position_m": {
+                "$ref": "#/$defs/point"
+              },
+              "reason": {
+                "const": 0
+              }
+            }
+          }
+        }
+      ]
+    },
+    "flow_regime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dominant_regime",
+        "label",
+        "fractions",
+        "direction_consistency",
+        "turbulence_intensity",
+        "vortex_count",
+        "divergence_fractions",
+        "water_depth_m",
+        "froude_number",
+        "hydraulic_regime",
+        "cells"
+      ],
+      "properties": {
+        "dominant_regime": {
+          "enum": [
+            "mainstream",
+            "recirculation",
+            "vortex",
+            "stagnant",
+            null
+          ]
+        },
+        "label": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fractions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mainstream",
+            "recirculation",
+            "vortex",
+            "stagnant"
+          ],
+          "properties": {
+            "mainstream": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "recirculation": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "vortex": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "stagnant": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "direction_consistency": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "turbulence_intensity": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "vortex_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "divergence_fractions": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "convergence",
+            "divergence"
+          ],
+          "properties": {
+            "convergence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            },
+            "divergence": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "water_depth_m": {
+          "oneOf": [
+            {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "froude_number": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "hydraulic_regime": {
+          "enum": [
+            "subcritical",
+            "critical",
+            "supercritical",
+            null
+          ]
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "row",
+              "column",
+              "regime",
+              "vorticity_s_inv",
+              "divergence_s_inv",
+              "q_rot_s_inv2",
+              "rotation"
+            ],
+            "properties": {
+              "row": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "column": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "regime": {
+                "enum": [
+                  "mainstream",
+                  "recirculation",
+                  "vortex",
+                  "stagnant",
+                  null
+                ]
+              },
+              "vorticity_s_inv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "divergence_s_inv": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "q_rot_s_inv2": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "rotation": {
+                "enum": [
+                  -1,
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "tag": "A4_baseline",
+  "summary": {
+    "verdict": "定量有效",
+    "verdictType": "metric",
+    "speed": "0.35 m/s",
+    "sub": "30 帧稳态聚合 · 原始灰度 · 近零速 0 · 非零速 19 · 撤数／拒测 18 · 单帧平均 92% / 稳态聚合 51%",
+    "direction": "→ 358°",
+    "coverage": "92%",
+    "rms": "0.00 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 19/37 · 稳像通过 100%",
+    "timing": "标定 1.17 s · 点击到首样本 2.05 s点击到出凭证 6.02 s · 有效采样率 7.50 Hz单批处理 中位 133 ms / P95 148 ms",
+    "regimeLabel": "平顺主流 · 缓流 · Fr 0.23",
+    "regimeDetail": "主流 100% · 回流 0% · 漩涡 0% · 死水 0% · TI — · Rdir 1.00",
+    "hash": "7f060156cda2e9507bfd16ff9283fb944dd0375b238201a889aaa7ff8ac0a51d",
+    "rejections": "越界 ×29弱纹理 ×22单对低置信 ×17多帧冲突 ×6低相关/反光 ×5",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.16
+  }
+}

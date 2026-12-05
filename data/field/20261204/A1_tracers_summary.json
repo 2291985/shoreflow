@@ -1,0 +1,21 @@
+{
+  "tag": "A1_tracers",
+  "summary": {
+    "verdict": "定量有效",
+    "verdictType": "metric",
+    "speed": "0.37 m/s",
+    "sub": "29 帧稳态聚合 · 原始灰度 · 近零速 0 · 非零速 8 · 撤数／拒测 0 · 单帧平均 60% / 稳态聚合 100%",
+    "direction": "↗ 25°",
+    "coverage": "60%",
+    "rms": "0.16 px",
+    "glare": "0.0%",
+    "meta": "来源：实时相机 · 有效点 8/8 · 稳像通过 100%",
+    "timing": "标定 1.17 s · 点击到首样本 2.05 s点击到出凭证 6.02 s · 有效采样率 7.24 Hz单批处理 中位 139 ms / P95 151 ms",
+    "regimeLabel": "强紊动主流 · 缓流 · Fr 0.24",
+    "regimeDetail": "主流 100% · 回流 0% · 漩涡 0% · 死水 0% · TI 24.3% · Rdir 0.98",
+    "hash": "bf4d76f727de048e5ded908fb1d63815b09b74eff63515684d431f8de0e99467",
+    "rejections": "低相关/反光 ×59NMT 邻域离群 ×19弱纹理 ×9正反不一致 ×5",
+    "pngDisabled": false,
+    "click_to_receipt_s": 6.16
+  }
+}
