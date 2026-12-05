@@ -6,6 +6,14 @@
 
 上图是 V2.0 装置概念渲染。屏幕中的公开数据片段来源见 [VGC2020 署名](data/third-party/vgc2020/README.md)。
 
+## 下载 Android APK
+
+[**直接下载 FlowVis v0.9 评审版 APK**](https://github.com/2291985/shoreflow/releases/download/v0.9-review/flowvis-v0.9-arm64-debug.apk) · [查看发布页和更新记录](https://github.com/2291985/shoreflow/releases)
+
+适用于 **Android 8.0（API 26）及以上的 ARM64 手机**。也可以在发布页展开 **Assets**，选择 `flowvis-v0.9-arm64-debug.apk`。下载后在手机的文件管理器中打开 APK。如果系统提示需要授权，可为打开 APK 的浏览器或文件管理器临时启用「允许安装未知应用」。打开 App 后按提示授予相机权限。评审版支持手机离线演示。
+
+如果系统提示签名冲突，请先导出旧版测量记录，再卸载旧包并安装。相同签名的后续版本可以覆盖升级。团队打包、签名和发版步骤见 [Android 迭代与发布](water_surface_prototype/android_app/RELEASING.md)。
+
 ## 从合成样例开始
 
 在仓库根目录运行以下命令。Python 3.10 或更新版本即可启动本地 Web 服务。

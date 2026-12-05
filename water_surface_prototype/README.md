@@ -38,6 +38,8 @@ python desktop_eval/compare.py --exe ../build/replay/replay_cli/flow_replay
 
 ## Android
 
+[下载安装与团队发版说明](android_app/RELEASING.md)。
+
 使用 JDK 17、Android SDK 34、Build Tools 34.0.0、NDK 26.3.11579264 和 CMake 3.22.1。设置 `ANDROID_HOME` 后，在 `android_app/` 执行下列命令。目标 ABI 为 arm64-v8a，最低 Android API 为 26。
 
 ```bash
